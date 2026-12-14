@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="自分だけのMARVEL作品視聴記録データベース">
+  <title>MARVEL LOG | 視聴記録</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <p class="eyebrow">YOUR PERSONAL MARVEL DATABASE</p>
+    <h1>MARVEL LOG</h1>
+    <p class="header-subtitle">WATCH • TRACK • REVIEW</p>
+  </header>
+
+  <main>
+    
+    <!-- ログイン・新規登録 -->
+    <section id="auth-section" class="auth-section">
+      <h2>MY MARVEL LOG</h2>
+      <p>ログインして、あなたの視聴記録を管理しよう。</p>
+
+      <form id="auth-form">
+        <div class="form-field">
+          <label for="auth-email">メールアドレス</label>
+          <input
+            id="auth-email"
+            type="email"
+            placeholder="example@email.com"
+            required
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="auth-password">パスワード</label>
+          <input
+            id="auth-password"
+            type="password"
+            placeholder="パスワード（6文字以上）"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <button id="login-button" type="button">
+          ログイン
+        </button>
+
+        <button id="signup-button" type="button">
+          新規アカウント登録
+        </button>
+
+        <p id="auth-message" role="status"></p>
+      </form>
+    </section>
+
+    <!-- ログイン中のユーザー情報 -->
+    <section id="user-section" hidden>
+      <p>ログイン中：<span id="user-email"></span></p>
+      <button id="logout-button" type="button">
+        ログアウト
+      </button>
+    </section>
+
+    <!-- ウェルカム -->
+    <section class="welcome">
+      <p class="welcome-kicker">WELCOME TO YOUR UNIVERSE</p>
+      <h2>MARVEL作品の視聴記録を、ここに。</h2>
+      <p>
+        映画・ドラマ・アニメをまとめて管理。
+        視聴状況やお気に入り、感想を自分だけのログに残そう。
+      </p>
+    </section>
+
+    <!-- 統計 -->
+    <section class="statistics" aria-labelledby="stats-heading">
+      <h2 id="stats-heading">MY RECORD</h2>
+
+      <div class="stats-container">
+
+        <article class="stat-card">
+          <p>視聴済み</p>
+          <h3 id="watched-count">0</h3>
+          <span>WATCHED</span>
+        </article>
+
+        <article class="stat-card">
+          <p>未視聴</p>
+          <h3 id="unwatched-count">0</h3>
+          <span>TO WATCH</span>
+        </article>
+
+        <article class="stat-card">
+          <p>お気に入り</p>
+          <h3 id="favorite-count">0</h3>
+          <span>FAVORITES</span>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 作品一覧 -->
+    <section class="works" aria-labelledby="works-heading">
+
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">ALL YOUR TITLES</p>
+          <h2 id="works-heading">作品一覧</h2>
+        </div>
+      </div>
+
+      <!-- 検索・絞り込み -->
+      <div class="filter-controls">
+
+        <input
+          id="search-input"
+          type="search"
+          placeholder="作品名で検索..."
+          aria-label="作品名で検索"
+        >
+
+        <select id="type-filter" aria-label="作品の種類で絞り込み">
+          <option value="all">すべての種類</option>
+          <option value="映画">映画</option>
+          <option value="ドラマ">ドラマ</option>
+          <option value="アニメ">アニメ</option>
+        </select>
+
+        <select id="status-filter" aria-label="視聴状況で絞り込み">
+          <option value="all">すべての視聴状況</option>
+          <option value="watched">視聴済み</option>
+          <option value="unwatched">未視聴</option>
+        </select>
+
+        <select id="favorite-filter" aria-label="お気に入りで絞り込み">
+          <option value="all">お気に入り：すべて</option>
+          <option value="favorite">お気に入りのみ</option>
+          <option value="not-favorite">お気に入り以外</option>
+        </select>
+
+        <select id="series-filter" aria-label="シリーズで絞り込み">
+          <option value="all">すべてのシリーズ</option>
+          <option value="MCU">MCU</option>
+          <option value="X-MEN">X-MEN</option>
+          <option value="スパイダーマン（旧シリーズ）">スパイダーマン（旧シリーズ）</option>
+          <option value="アメイジング・スパイダーマン">アメイジング・スパイダーマン</option>
+          <option value="スパイダーマン（MCU）">スパイダーマン（MCU）</option>
+          <option value="ヴェノム">ヴェノム</option>
+          <option value="スパイダーバース">スパイダーバース</option>
+          <option value="ファンタスティック・フォー">ファンタスティック・フォー</option>
+          <option value="その他の実写作品">その他の実写作品</option>
+          <option value="アニメ・その他">アニメ・その他</option>
+        </select>
+
+        <select id="sort-filter" aria-label="並び順">
+          <option value="added">登録順</option>
+          <option value="release">公開順</option>
+          <option value="timeline">物語の時系列順</option>
+          <option value="year">公開年順</option>
+        </select>
+
+      </div>
+
+      <!-- 作品カード表示 -->
+      <div
+        id="work-list"
+        class="work-list"
+        aria-live="polite"
+      ></div>
+
+    </section>
+
+    <!-- 作品追加・編集フォーム -->
+    <section class="add-work-form" aria-labelledby="form-title">
+
+      <p class="section-kicker">BUILD YOUR COLLECTION</p>
+
+      <h2 id="form-title">作品を追加</h2>
+
+      <p class="form-intro">
+        作品情報を入力して、視聴記録に追加しよう。
+      </p>
+
+      <form id="work-form">
+
+        <div class="form-grid">
+
+          <!-- 作品タイトル -->
+          <div class="form-field field-wide">
+            <label for="title-input">
+              作品タイトル <span class="required">必須</span>
+            </label>
+
+            <input
+              id="title-input"
+              type="text"
+              placeholder="例：Iron Man"
+              required
+            >
+          </div>
+
+          <!-- 公開年 -->
+          <div class="form-field">
+            <label for="year-input">
+              公開年 <span class="required">必須</span>
+            </label>
+
+            <input
+              id="year-input"
+              type="number"
+              min="1900"
+              max="2100"
+              placeholder="例：2008"
+              required
+            >
+          </div>
+
+          <!-- 作品の種類 -->
+          <div class="form-field">
+            <label for="new-type-input">作品の種類</label>
+
+            <select id="new-type-input">
+              <option value="映画">映画</option>
+              <option value="ドラマ">ドラマ</option>
+              <option value="アニメ">アニメ</option>
+            </select>
+          </div>
+
+          <!-- シリーズ -->
+          <div class="form-field field-wide">
+            <label for="series-input">シリーズ・ユニバース</label>
+
+            <select id="series-input">
+              <option value="MCU">MCU</option>
+              <option value="X-MEN">X-MEN</option>
+              <option value="スパイダーマン（旧シリーズ）">スパイダーマン（旧シリーズ）</option>
+              <option value="アメイジング・スパイダーマン">アメイジング・スパイダーマン</option>
+              <option value="スパイダーマン（MCU）">スパイダーマン（MCU）</option>
+              <option value="ヴェノム">ヴェノム</option>
+              <option value="スパイダーバース">スパイダーバース</option>
+              <option value="ファンタスティック・フォー">ファンタスティック・フォー</option>
+              <option value="その他の実写作品">その他の実写作品</option>
+              <option value="アニメ・その他">アニメ・その他</option>
+            </select>
+          </div>
+
+          <!-- 公開順 -->
+          <div class="form-field">
+            <label for="release-order-input">公開順（自分用番号）</label>
+
+            <input
+              id="release-order-input"
+              type="number"
+              min="1"
+              placeholder="例：1"
+            >
+          </div>
+
+          <!-- 時系列順 -->
+          <div class="form-field">
+            <label for="timeline-order-input">
+              物語の時系列順（自分用番号）
+            </label>
+
+            <input
+              id="timeline-order-input"
+              type="number"
+              min="1"
+              placeholder="例：1"
+            >
+          </div>
+
+          <!-- フェーズ -->
+          <div class="form-field">
+            <label for="phase-input">MCUフェーズ</label>
+
+            <input
+              id="phase-input"
+              type="text"
+              placeholder="例：フェーズ1"
+            >
+          </div>
+
+          <!-- 監督 -->
+          <div class="form-field">
+            <label for="director-input">監督・制作会社</label>
+
+            <input
+              id="director-input"
+              type="text"
+              placeholder="監督名・制作会社など"
+            >
+          </div>
+
+          <!-- 出演者 -->
+          <div class="form-field field-wide">
+            <label for="cast-input">出演者・声優</label>
+
+            <input
+              id="cast-input"
+              type="text"
+              placeholder="出演者や声優"
+            >
+          </div>
+
+          <!-- あらすじ -->
+          <div class="form-field field-wide">
+            <label for="description-input">あらすじ・メモ</label>
+
+            <textarea
+              id="description-input"
+              rows="3"
+              placeholder="作品のあらすじやメモ"
+            ></textarea>
+          </div>
+
+          <!-- 視聴日 -->
+          <div class="form-field">
+            <label for="watched-date-input">視聴した日</label>
+
+            <input
+              id="watched-date-input"
+              type="date"
+            >
+          </div>
+
+          <!-- 視聴状況 -->
+          <div class="form-field">
+            <label for="watched-input">視聴状況</label>
+
+            <select id="watched-input">
+              <option value="false">未視聴</option>
+              <option value="true">視聴済み</option>
+            </select>
+          </div>
+
+          <!-- 感想 -->
+          <div class="form-field field-wide">
+            <label for="review-input">感想・評価</label>
+
+            <textarea
+              id="review-input"
+              rows="3"
+              placeholder="お気に入りのシーンや感想を記録しよう"
+            ></textarea>
+          </div>
+
+          <!-- ポスター -->
+          <div class="form-field field-wide">
+            <label for="poster-input">ポスター画像URL（任意）</label>
+
+            <input
+              id="poster-input"
+              type="url"
+              placeholder="https://..."
+            >
+
+            <small>
+              画像のURLを入力すると、作品カードにポスターが表示されるよ。
+            </small>
+          </div>
+
+        </div>
+
+        <!-- 追加・編集ボタン -->
+        <div class="work-form-buttons">
+
+          <button
+            id="submit-button"
+            type="submit"
+            class="primary-button"
+          >
+            作品を追加
+          </button>
+
+          <button
+            id="cancel-edit-button"
+            type="button"
+            hidden
+          >
+            編集をキャンセル
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <!-- 作品詳細モーダル -->
+  <div
+    id="detail-modal"
+    class="detail-modal"
+    aria-hidden="true"
+  >
+
+    <div
+      class="detail-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-dialog-title"
+    >
+
+      <button
+        id="close-detail-button"
+        type="button"
+        aria-label="詳細画面を閉じる"
+      >
+        閉じる ✕
+      </button>
+
+      <div id="detail-info"></div>
+
+    </div>
+
+  </div>
+
+  <!-- フッター -->
+  <footer>
+    <p>
+      MARVEL LOG
+      <span>•</span>
+      YOUR PERSONAL WATCHING RECORD
+    </p>
+
+    <small>
+      記録はこのブラウザに保存されます。
+    </small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

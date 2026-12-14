@@ -1,0 +1,1052 @@
+
+/* ================================
+   MARVEL LOG - Main style
+   Complete Version
+================================ */
+
+:root {
+  --red: #e62429;
+  --red-dark: #9f171c;
+  --bg: #101010;
+  --panel: #1c1c1c;
+  --panel-light: #252525;
+  --border: #383838;
+  --text: #f5f5f5;
+  --muted: #aaa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(130, 20, 25, 0.13),
+      transparent 38rem
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ================================
+   ヘッダー
+================================ */
+
+.site-header {
+  padding: 34px 16px 30px;
+  text-align: center;
+  background: #080808;
+  border-bottom: 3px solid var(--red);
+}
+
+.eyebrow,
+.header-subtitle,
+.section-kicker,
+.welcome-kicker {
+  margin: 0;
+  color: #aaa;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.site-header h1 {
+  margin: 3px 0 0;
+  color: var(--red);
+  font-size: clamp(32px, 6vw, 48px);
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.header-subtitle {
+  margin-top: 8px;
+  letter-spacing: 4px;
+}
+
+/* ================================
+   メイン
+================================ */
+
+main {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 28px 22px 60px;
+}
+
+/* ================================
+   ウェルカム
+================================ */
+
+.welcome {
+  margin-bottom: 34px;
+  padding: 38px;
+  background:
+    linear-gradient(
+      125deg,
+      #3a1013,
+      #1a1717 65%,
+      #151515
+    );
+  border: 1px solid #552327;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-kicker {
+  color: #f18b8e;
+}
+
+.welcome h2 {
+  margin: 10px 0;
+  font-size: clamp(21px, 4vw, 29px);
+}
+
+.welcome p:last-child {
+  max-width: 680px;
+  margin-bottom: 0;
+  color: #d0caca;
+}
+
+/* ================================
+   セクション見出し
+================================ */
+
+section h2 {
+  margin-top: 0;
+}
+
+.statistics {
+  margin-bottom: 42px;
+}
+
+.statistics > h2,
+.works > .section-heading h2 {
+  padding-left: 13px;
+  border-left: 4px solid var(--red);
+  font-size: 21px;
+}
+
+.statistics > h2 {
+  margin-bottom: 17px;
+}
+
+/* ================================
+   統計カード
+================================ */
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.stat-card {
+  padding: 20px 12px;
+  text-align: center;
+  background:
+    linear-gradient(145deg, #242424, #191919);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.stat-card p {
+  margin: 0;
+  color: #ccc;
+  font-size: 13px;
+}
+
+.stat-card h3 {
+  margin: 3px 0;
+  color: var(--red);
+  font-size: 34px;
+  line-height: 1.3;
+}
+
+.stat-card span {
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* ================================
+   作品一覧
+================================ */
+
+.works {
+  margin-top: 40px;
+  padding: 26px;
+  background: rgba(29, 29, 29, 0.94);
+  border: 1px solid #303030;
+  border-radius: 13px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin: 5px 0 0;
+}
+
+.section-kicker {
+  color: #d66a6e;
+  letter-spacing: 2px;
+}
+
+/* ================================
+   検索・絞り込み
+================================ */
+
+.filter-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 24px;
+}
+
+.filter-controls input,
+.filter-controls select,
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  color: var(--text);
+  background: #292929;
+  border: 1px solid #505050;
+  border-radius: 7px;
+  outline: none;
+}
+
+.filter-controls input:focus,
+.filter-controls select:focus,
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px rgba(230, 36, 41, 0.15);
+}
+
+.filter-controls input::placeholder,
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #858585;
+}
+
+/* ================================
+   作品カード一覧
+================================ */
+
+.work-list {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(190px, 1fr));
+  gap: 18px;
+}
+
+.work-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 13px;
+  background: #171717;
+  border: 1px solid #383838;
+  border-radius: 10px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-3px);
+  border-color: #8d3034;
+}
+
+/* ポスター */
+
+.poster-placeholder {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 13px;
+  padding: 12px;
+  color: #fff;
+  text-align: center;
+  background:
+    linear-gradient(145deg, #581216, #171717 75%);
+  border: 1px solid #733035;
+  border-radius: 7px;
+  font-size: 20px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.poster-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 作品タイトル */
+
+.work-card h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.work-card > p {
+  margin: 4px 0;
+}
+
+.work-card .work-info {
+  color: #bbb;
+  font-size: 12px;
+}
+
+/* シリーズ */
+
+.series-label {
+  display: inline-block;
+  align-self: flex-start;
+  width: fit-content;
+  margin: 7px 0;
+  padding: 4px 9px;
+  color: #ff9b9e;
+  background: #45191c;
+  border: 1px solid #69282c;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* 公開順・時系列順 */
+
+.order-info {
+  min-height: 18px;
+  color: #999;
+  font-size: 11px;
+}
+
+/* 視聴状況 */
+
+.work-status {
+  margin: 8px 0 10px !important;
+  color: #f18b8e;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ボタン配置 */
+
+.work-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.work-card button,
+.work-form-buttons button {
+  min-height: 36px;
+  padding: 8px 10px;
+  color: #fff;
+  background: #343434;
+  border: 1px solid #505050;
+  border-radius: 6px;
+  font-size: 11px;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.work-card button:hover,
+.work-form-buttons button:hover {
+  background: #4a4a4a;
+  border-color: #888;
+}
+
+/* 視聴済みボタン */
+
+.work-card .watched-button {
+  flex: 1 1 100%;
+  color: #fff;
+  background: #5c171b;
+  border-color: #8e292e;
+}
+
+/* お気に入りボタン */
+
+.work-card .favorite-button {
+  flex: 1 1 100%;
+  color: #ffd58a;
+  background: #3b3020;
+  border-color: #66502c;
+}
+
+/* 詳細ボタン */
+
+.work-card .detail-button {
+  flex: 1 1 100%;
+  background: #292929;
+}
+
+/* 編集ボタン */
+
+.work-card .edit-button {
+  flex: 1;
+  background: #752126;
+  border-color: #9b3035;
+}
+
+/* 削除ボタン */
+
+.work-card .delete-button {
+  flex: 1;
+  background: #444;
+}
+
+/* 検索結果なし */
+
+.empty-message {
+  grid-column: 1 / -1;
+  padding: 35px 15px;
+  color: #aaa;
+  text-align: center;
+  background: #171717;
+  border: 1px dashed #484848;
+  border-radius: 9px;
+}
+
+/* ================================
+   作品追加・編集フォーム
+================================ */
+
+.add-work-form {
+  margin-top: 36px;
+  padding: 27px;
+  background: #1c1c1c;
+  border: 1px solid #343434;
+  border-radius: 13px;
+}
+
+.add-work-form h2 {
+  margin: 5px 0;
+  font-size: 22px;
+}
+
+.form-intro {
+  margin-top: 0;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.form-field {
+  min-width: 0;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field small {
+  display: block;
+  margin-top: 6px;
+  color: #888;
+  font-size: 11px;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.required {
+  margin-left: 5px;
+  color: #ff777b;
+  font-size: 10px;
+}
+
+/* フォームボタン */
+
+.work-form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.work-form-buttons .primary-button {
+  min-width: 150px;
+  padding: 11px 20px;
+  background: var(--red);
+  border-color: var(--red);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.work-form-buttons .primary-button:hover {
+  background: #c51d22;
+}
+
+#cancel-edit-button {
+  padding: 11px 18px;
+  background: #555;
+}
+
+#cancel-edit-button[hidden] {
+  display: none;
+}
+
+/* ================================
+   詳細モーダル
+================================ */
+
+.detail-modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  overflow-y: auto;
+  padding: 25px 15px;
+  background: rgba(0, 0, 0, 0.86);
+}
+
+.detail-modal.active {
+  display: block;
+}
+
+.detail-content {
+  width: min(700px, 100%);
+  margin: 25px auto;
+  padding: 25px;
+  color: #fff;
+  background: #1c1c1c;
+  border: 1px solid var(--red);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* 詳細を閉じるボタン */
+
+#close-detail-button {
+  display: block;
+  margin: 0 0 20px auto;
+  padding: 9px 15px;
+  color: #fff;
+  background: #a91d22;
+  border: 0;
+  border-radius: 6px;
+}
+
+/* 詳細内容 */
+
+#detail-info h2 {
+  margin: 0 0 18px;
+  color: #ff5b60;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+#detail-info h3 {
+  margin: 23px 0 8px;
+  color: #ff777b;
+  font-size: 16px;
+}
+
+#detail-info p {
+  margin: 10px 0;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#detail-info .detail-description,
+#detail-info .detail-review {
+  min-height: 55px;
+  padding: 14px;
+  color: #ddd;
+  background: #292929;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+
+/* ================================
+   フッター
+================================ */
+
+footer {
+  padding: 24px 15px 30px;
+  color: #777;
+  text-align: center;
+  background: #080808;
+  border-top: 1px solid #292929;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+footer p {
+  margin: 0 0 5px;
+}
+
+footer span {
+  color: var(--red);
+}
+
+footer small {
+  color: #666;
+}
+
+/* ================================
+   スマホ対応
+================================ */
+
+@media (max-width: 700px) {
+
+  main {
+    padding: 20px 14px 42px;
+  }
+
+  .welcome {
+    padding: 27px 21px;
+  }
+
+  .works,
+  .add-work-form {
+    padding: 19px 15px;
+  }
+
+  .filter-controls {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-controls input {
+    grid-column: 1 / -1;
+  }
+
+  .work-list {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .work-card {
+    padding: 9px;
+  }
+
+  .work-card h3 {
+    font-size: 14px;
+  }
+
+  .work-card button {
+    padding: 8px 5px;
+    font-size: 10px;
+  }
+}
+
+/* ================================
+   小さいスマホ対応
+================================ */
+
+@media (max-width: 430px) {
+
+  .site-header {
+    padding: 27px 12px 24px;
+  }
+
+  .site-header h1 {
+    letter-spacing: 2px;
+  }
+
+  .stats-container {
+    gap: 7px;
+  }
+
+  .stat-card {
+    padding: 14px 5px;
+  }
+
+  .stat-card h3 {
+    font-size: 26px;
+  }
+
+  .stat-card p {
+    font-size: 11px;
+  }
+
+  .stat-card span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .filter-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-controls input {
+    grid-column: auto;
+  }
+
+  .work-list {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-wide {
+    grid-column: auto;
+  }
+
+  .detail-content {
+    padding: 19px 15px;
+  }
+}
+/* スマホ対応 */
+@media screen and (max-width: 600px) {
+
+  body {
+    font-size: 14px;
+  }
+
+  .site-header {
+    padding: 20px 12px;
+  }
+
+  .welcome {
+    padding: 20px 12px;
+  }
+
+  .statistics {
+    padding: 10px;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 12px 5px;
+  }
+
+  .works {
+    padding: 15px 10px;
+  }
+
+  .filter-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filter-controls input,
+  .filter-controls select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .work-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .work-card {
+    min-width: 0;
+  }
+
+  .poster-placeholder {
+    height: 190px;
+  }
+
+  .work-info {
+    padding: 10px;
+  }
+
+  .work-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .work-buttons button {
+    width: 100%;
+  }
+
+  .add-work-form {
+    padding: 15px 10px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-content {
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 15px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+/* スマホ表示の幅を修正 */
+@media screen and (max-width: 600px) {
+
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  header,
+  main,
+  section,
+  footer,
+  .site-header,
+  .welcome,
+  .statistics,
+  .stats-container,
+  .works,
+  .add-work-form {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .site-header,
+  .welcome,
+  .statistics,
+  .works,
+  .add-work-form {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .work-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .work-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .poster-placeholder {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .filter-controls {
+    width: 100%;
+  }
+
+  .filter-controls input,
+  .filter-controls select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ================================
+   スマホ版：作品カードのボタン配置修正
+================================ */
+
+@media screen and (max-width: 600px) {
+
+  .work-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+
+  .work-buttons button {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    height: auto;
+    padding: 8px 4px;
+
+    /* 以前のflex設定を解除 */
+    flex: none;
+
+    font-size: 10px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* 視聴・お気に入り・詳細ボタンは横幅いっぱい */
+  .work-buttons .watched-button,
+  .work-buttons .favorite-button,
+  .work-buttons .detail-button {
+    grid-column: 1 / -1;
+  }
+
+  /* 編集・削除ボタンは2列 */
+  .work-buttons .edit-button,
+  .work-buttons .delete-button {
+    grid-column: span 1;
+  }
+}
+
+/* =====================================
+   ログイン画面
+===================================== */
+
+.auth-section {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-top: 3px solid #e62429;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.auth-section h2 {
+  color: #e62429;
+  margin-bottom: 10px;
+}
+
+.auth-section > p {
+  color: #aaa;
+  margin-bottom: 25px;
+}
+
+#auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  text-align: left;
+}
+
+#auth-form .form-field {
+  width: 100%;
+}
+
+#auth-form input {
+  width: 100%;
+}
+
+#login-button,
+#signup-button,
+#logout-button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#login-button {
+  background: #e62429;
+  color: white;
+}
+
+#signup-button {
+  background: #333;
+  color: white;
+  border: 1px solid #555;
+}
+
+#logout-button {
+  max-width: 200px;
+  background: #333;
+  color: white;
+}
+
+#auth-message {
+  color: #e62429;
+  font-size: 14px;
+  text-align: center;
+}
+
+#user-section {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #1c1c1c;
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+}
+
+#user-section[hidden],
+#auth-section[hidden] {
+  display: none;
+}
+
+@media screen and (max-width: 600px) {
+  .auth-section {
+    margin: 25px 15px;
+    padding: 22px 18px;
+  }
+
+  #user-section {
+    margin: 20px 15px;
+  }
+}
