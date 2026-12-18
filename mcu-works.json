@@ -16,7 +16,8 @@
     "watchedDate": "",
     "review": "",
     "posterUrl": "",
-    "releaseDate": "2025-08-06"
+    "releaseDate": "2025-08-06",
+    "trailerUrl": "https://www.youtube.com/watch?v=ODHh6oe4MlE"
   },
   {
     "id": "mcu-catalog-002",
@@ -35,7 +36,8 @@
     "watchedDate": "",
     "review": "",
     "posterUrl": "",
-    "releaseDate": "2011-07-22"
+    "releaseDate": "2011-07-22",
+    "trailerUrl": "https://www.youtube.com/watch?v=JerVrbLldXw"
   },
   {
     "id": "mcu-catalog-003",
@@ -206,7 +208,8 @@
     "watchedDate": "",
     "review": "",
     "posterUrl": "",
-    "releaseDate": "2012-05-04"
+    "releaseDate": "2012-05-04",
+    "trailerUrl": "https://www.youtube.com/watch?v=eOrNdBpGMv8"
   },
   {
     "id": "mcu-catalog-012",
@@ -244,7 +247,8 @@
     "watchedDate": "",
     "review": "",
     "posterUrl": "",
-    "releaseDate": "2013-11-08"
+    "releaseDate": "2013-11-08",
+    "trailerUrl": "https://www.youtube.com/watch?v=npvJ9FTgZbM"
   },
   {
     "id": "mcu-catalog-014",
@@ -435,7 +439,8 @@
     "watchedDate": "",
     "review": "",
     "posterUrl": "",
-    "releaseDate": "2015-05-01"
+    "releaseDate": "2015-05-01",
+    "trailerUrl": "https://www.youtube.com/watch?v=tmeOjFno6Do"
   },
   {
     "id": "mcu-catalog-024",
@@ -1183,7 +1188,8 @@
     "watchedDate": "",
     "review": "",
     "posterUrl": "",
-    "releaseDate": "2025-06-24"
+    "releaseDate": "2025-06-24",
+    "trailerUrl": "https://www.youtube.com/watch?v=cMJN3u0Lwy0"
   },
   {
     "id": "mcu-catalog-063",
@@ -1552,6 +1558,7 @@
     "watchedDate": "",
     "review": "",
     "posterUrl": "",
-    "releaseDate": "2026-10-14"
+    "releaseDate": "2026-10-14",
+    "trailerUrl": "https://www.youtube.com/watch?v=oSVTAUKyrL8"
   }
 ]
