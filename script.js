@@ -1533,7 +1533,8 @@ function toDbWork(work) {
 
     watched_date: work.watchedDate || null,
     review: work.review || null,
-    poster: work.posterUrl || null
+    poster: work.posterUrl || null,
+    trailer_url: work.trailerUrl || null
   };
 }
 
