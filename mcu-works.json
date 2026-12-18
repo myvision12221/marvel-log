@@ -7,15 +7,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 76,
     "timelineOrder": 1,
-    "phase": "",
+    "phase": "Phase 6",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2025-08-06"
   },
   {
     "id": "mcu-catalog-002",
@@ -25,15 +26,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 5,
     "timelineOrder": 2,
-    "phase": "",
+    "phase": "Phase 1",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2011-07-22"
   },
   {
     "id": "mcu-catalog-003",
@@ -43,15 +45,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 11,
     "timelineOrder": 3,
-    "phase": "",
+    "phase": "Phase 2",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2013-09-03"
   },
   {
     "id": "mcu-catalog-004",
@@ -61,15 +64,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 38,
     "timelineOrder": 4,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2019-03-08"
   },
   {
     "id": "mcu-catalog-005",
@@ -79,15 +83,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 1,
     "timelineOrder": 5,
-    "phase": "",
+    "phase": "Phase 1",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2008-05-02"
   },
   {
     "id": "mcu-catalog-006",
@@ -97,15 +102,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 3,
     "timelineOrder": 6,
-    "phase": "",
+    "phase": "Phase 1",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2010-05-07"
   },
   {
     "id": "mcu-catalog-007",
@@ -115,15 +121,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 2,
     "timelineOrder": 7,
-    "phase": "",
+    "phase": "Phase 1",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2008-06-13"
   },
   {
     "id": "mcu-catalog-008",
@@ -133,15 +140,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 7,
     "timelineOrder": 8,
-    "phase": "",
+    "phase": "Phase 1",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2011-10-25"
   },
   {
     "id": "mcu-catalog-009",
@@ -151,15 +159,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 4,
     "timelineOrder": 9,
-    "phase": "",
+    "phase": "Phase 1",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2011-05-06"
   },
   {
     "id": "mcu-catalog-010",
@@ -169,15 +178,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 6,
     "timelineOrder": 10,
-    "phase": "",
+    "phase": "Phase 1",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2011-09-13"
   },
   {
     "id": "mcu-catalog-011",
@@ -187,15 +197,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 8,
     "timelineOrder": 11,
-    "phase": "",
+    "phase": "Phase 1",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2012-05-04"
   },
   {
     "id": "mcu-catalog-012",
@@ -205,15 +216,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 9,
     "timelineOrder": 12,
-    "phase": "",
+    "phase": "Phase 1",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2012-09-25"
   },
   {
     "id": "mcu-catalog-013",
@@ -223,15 +235,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 12,
     "timelineOrder": 13,
-    "phase": "",
+    "phase": "Phase 2",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2013-11-08"
   },
   {
     "id": "mcu-catalog-014",
@@ -241,15 +254,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 10,
     "timelineOrder": 14,
-    "phase": "",
+    "phase": "Phase 2",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2013-05-03"
   },
   {
     "id": "mcu-catalog-015",
@@ -259,15 +273,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 13,
     "timelineOrder": 15,
-    "phase": "",
+    "phase": "Phase 2",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2014-02-04"
   },
   {
     "id": "mcu-catalog-016",
@@ -277,15 +292,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 14,
     "timelineOrder": 16,
-    "phase": "",
+    "phase": "Phase 2",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2014-04-04"
   },
   {
     "id": "mcu-catalog-017",
@@ -295,15 +311,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 15,
     "timelineOrder": 17,
-    "phase": "",
+    "phase": "Phase 2",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2014-08-01"
   },
   {
     "id": "mcu-catalog-018",
@@ -313,15 +330,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 25,
     "timelineOrder": 18,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2017-05-05"
   },
   {
     "id": "mcu-catalog-019",
@@ -331,15 +349,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 55,
     "timelineOrder": 19,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2022-08-10"
   },
   {
     "id": "mcu-catalog-020",
@@ -349,15 +368,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 63,
     "timelineOrder": 20,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2023-09-06"
   },
   {
     "id": "mcu-catalog-021",
@@ -367,15 +387,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 16,
     "timelineOrder": 21,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2015-04-10"
   },
   {
     "id": "mcu-catalog-022",
@@ -385,15 +406,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 19,
     "timelineOrder": 22,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2015-11-20"
   },
   {
     "id": "mcu-catalog-023",
@@ -403,15 +425,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 17,
     "timelineOrder": 23,
-    "phase": "",
+    "phase": "Phase 2",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2015-05-01"
   },
   {
     "id": "mcu-catalog-024",
@@ -421,15 +444,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 18,
     "timelineOrder": 24,
-    "phase": "",
+    "phase": "Phase 2",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2015-07-17"
   },
   {
     "id": "mcu-catalog-025",
@@ -439,15 +463,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 20,
     "timelineOrder": 25,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2016-03-18"
   },
   {
     "id": "mcu-catalog-026",
@@ -457,15 +482,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 22,
     "timelineOrder": 26,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2016-09-30"
   },
   {
     "id": "mcu-catalog-027",
@@ -475,15 +501,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 24,
     "timelineOrder": 27,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2017-03-17"
   },
   {
     "id": "mcu-catalog-028",
@@ -493,15 +520,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 27,
     "timelineOrder": 28,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2017-08-18"
   },
   {
     "id": "mcu-catalog-029",
@@ -511,15 +539,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 21,
     "timelineOrder": 29,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2016-05-06"
   },
   {
     "id": "mcu-catalog-030",
@@ -529,15 +558,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 45,
     "timelineOrder": 30,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2021-07-09"
   },
   {
     "id": "mcu-catalog-031",
@@ -547,15 +577,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 30,
     "timelineOrder": 31,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2018-02-16"
   },
   {
     "id": "mcu-catalog-032",
@@ -565,15 +596,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 26,
     "timelineOrder": 32,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2017-07-07"
   },
   {
     "id": "mcu-catalog-033",
@@ -583,15 +615,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 29,
     "timelineOrder": 33,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2017-11-17"
   },
   {
     "id": "mcu-catalog-034",
@@ -601,15 +634,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 23,
     "timelineOrder": 34,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2016-11-04"
   },
   {
     "id": "mcu-catalog-035",
@@ -619,15 +653,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 31,
     "timelineOrder": 35,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2018-03-08"
   },
   {
     "id": "mcu-catalog-036",
@@ -637,15 +672,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 33,
     "timelineOrder": 36,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2018-06-22"
   },
   {
     "id": "mcu-catalog-037",
@@ -655,15 +691,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 35,
     "timelineOrder": 37,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2018-09-07"
   },
   {
     "id": "mcu-catalog-038",
@@ -673,15 +710,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 36,
     "timelineOrder": 38,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2018-10-19"
   },
   {
     "id": "mcu-catalog-039",
@@ -691,15 +729,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 28,
     "timelineOrder": 39,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2017-11-03"
   },
   {
     "id": "mcu-catalog-040",
@@ -709,15 +748,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 37,
     "timelineOrder": 40,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2019-01-18"
   },
   {
     "id": "mcu-catalog-041",
@@ -727,15 +767,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 40,
     "timelineOrder": 41,
-    "phase": "",
+    "phase": "区分なし",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2019-06-14"
   },
   {
     "id": "mcu-catalog-042",
@@ -745,15 +786,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 34,
     "timelineOrder": 42,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2018-07-06"
   },
   {
     "id": "mcu-catalog-043",
@@ -763,15 +805,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 32,
     "timelineOrder": 43,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2018-04-27"
   },
   {
     "id": "mcu-catalog-044",
@@ -781,15 +824,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 39,
     "timelineOrder": 44,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2019-04-26"
   },
   {
     "id": "mcu-catalog-045",
@@ -799,15 +843,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 44,
     "timelineOrder": 45,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2021-06-09"
   },
   {
     "id": "mcu-catalog-046",
@@ -817,15 +862,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 46,
     "timelineOrder": 46,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2021-08-11"
   },
   {
     "id": "mcu-catalog-047",
@@ -835,15 +881,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 77,
     "timelineOrder": 47,
-    "phase": "",
+    "phase": "Phase 6",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2025-10-03"
   },
   {
     "id": "mcu-catalog-048",
@@ -853,15 +900,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 42,
     "timelineOrder": 48,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2021-01-15"
   },
   {
     "id": "mcu-catalog-049",
@@ -871,15 +919,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 47,
     "timelineOrder": 49,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2021-09-03"
   },
   {
     "id": "mcu-catalog-050",
@@ -889,15 +938,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 43,
     "timelineOrder": 50,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2021-03-19"
   },
   {
     "id": "mcu-catalog-051",
@@ -907,15 +957,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 41,
     "timelineOrder": 51,
-    "phase": "",
+    "phase": "Phase 3",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2019-07-02"
   },
   {
     "id": "mcu-catalog-052",
@@ -925,15 +976,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 48,
     "timelineOrder": 52,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2021-11-05"
   },
   {
     "id": "mcu-catalog-053",
@@ -943,15 +995,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 50,
     "timelineOrder": 53,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2021-12-17"
   },
   {
     "id": "mcu-catalog-054",
@@ -961,15 +1014,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 52,
     "timelineOrder": 54,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2022-05-06"
   },
   {
     "id": "mcu-catalog-055",
@@ -979,15 +1033,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 49,
     "timelineOrder": 55,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2021-11-24"
   },
   {
     "id": "mcu-catalog-056",
@@ -997,15 +1052,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 51,
     "timelineOrder": 56,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2022-03-30"
   },
   {
     "id": "mcu-catalog-057",
@@ -1015,15 +1071,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 58,
     "timelineOrder": 57,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2022-11-11"
   },
   {
     "id": "mcu-catalog-058",
@@ -1033,15 +1090,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 67,
     "timelineOrder": 58,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2024-01-09"
   },
   {
     "id": "mcu-catalog-059",
@@ -1051,15 +1109,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 56,
     "timelineOrder": 59,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2022-08-18"
   },
   {
     "id": "mcu-catalog-060",
@@ -1069,15 +1128,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 53,
     "timelineOrder": 60,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2022-06-08"
   },
   {
     "id": "mcu-catalog-061",
@@ -1087,15 +1147,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 54,
     "timelineOrder": 61,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2022-07-08"
   },
   {
     "id": "mcu-catalog-062",
@@ -1105,15 +1166,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 74,
     "timelineOrder": 62,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2025-06-24"
   },
   {
     "id": "mcu-catalog-063",
@@ -1123,15 +1185,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 57,
     "timelineOrder": 63,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2022-10-07"
   },
   {
     "id": "mcu-catalog-064",
@@ -1141,15 +1204,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 59,
     "timelineOrder": 64,
-    "phase": "",
+    "phase": "Phase 4",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2022-11-25"
   },
   {
     "id": "mcu-catalog-065",
@@ -1159,15 +1223,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 60,
     "timelineOrder": 65,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2023-02-17"
   },
   {
     "id": "mcu-catalog-066",
@@ -1177,15 +1242,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 61,
     "timelineOrder": 66,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2023-05-05"
   },
   {
     "id": "mcu-catalog-067",
@@ -1195,15 +1261,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 62,
     "timelineOrder": 67,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2023-06-21"
   },
   {
     "id": "mcu-catalog-068",
@@ -1213,15 +1280,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 65,
     "timelineOrder": 68,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2023-11-10"
   },
   {
     "id": "mcu-catalog-069",
@@ -1231,15 +1299,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 64,
     "timelineOrder": 69,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2023-10-05"
   },
   {
     "id": "mcu-catalog-070",
@@ -1249,15 +1318,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 66,
     "timelineOrder": 70,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2023-12-22"
   },
   {
     "id": "mcu-catalog-071",
@@ -1267,15 +1337,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 68,
     "timelineOrder": 71,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2024-07-26"
   },
   {
     "id": "mcu-catalog-072",
@@ -1285,15 +1356,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 69,
     "timelineOrder": 72,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2024-09-18"
   },
   {
     "id": "mcu-catalog-073",
@@ -1303,15 +1375,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 70,
     "timelineOrder": 73,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2024-12-22"
   },
   {
     "id": "mcu-catalog-074",
@@ -1321,15 +1394,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 72,
     "timelineOrder": 74,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2025-03-04"
   },
   {
     "id": "mcu-catalog-075",
@@ -1339,15 +1413,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 71,
     "timelineOrder": 75,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2025-02-14"
   },
   {
     "id": "mcu-catalog-076",
@@ -1357,15 +1432,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 73,
     "timelineOrder": 76,
-    "phase": "",
+    "phase": "Phase 5",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2025-05-02"
   },
   {
     "id": "mcu-catalog-077",
@@ -1375,15 +1451,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 75,
     "timelineOrder": 77,
-    "phase": "",
+    "phase": "Phase 6",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2025-07-25"
   },
   {
     "id": "mcu-catalog-078",
@@ -1393,15 +1470,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 78,
     "timelineOrder": 78,
-    "phase": "",
+    "phase": "Phase 6",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2026-01-27"
   },
   {
     "id": "mcu-catalog-079",
@@ -1411,15 +1489,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 79,
     "timelineOrder": 79,
-    "phase": "",
+    "phase": "Phase 6",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2026-03-24"
   },
   {
     "id": "mcu-catalog-080",
@@ -1429,15 +1508,16 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 80,
     "timelineOrder": 80,
-    "phase": "",
+    "phase": "Phase 6",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2026-05-12"
   },
   {
     "id": "mcu-catalog-081",
@@ -1447,14 +1527,15 @@
     "series": "MCU",
     "watched": false,
     "favorite": false,
-    "releaseOrder": "",
+    "releaseOrder": 81,
     "timelineOrder": 81,
-    "phase": "",
+    "phase": "Phase 6",
     "director": "",
     "cast": "",
     "description": "",
     "watchedDate": "",
     "review": "",
-    "posterUrl": ""
+    "posterUrl": "",
+    "releaseDate": "2026-10-14"
   }
 ]

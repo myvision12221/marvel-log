@@ -102,6 +102,7 @@ function loadWorks() {
         favorite: Boolean(work.favorite),
 
         releaseOrder: work.releaseOrder ?? "",
+        releaseDate: work.releaseDate || "",
         timelineOrder: work.timelineOrder ?? "",
 
         phase: work.phase || "",
@@ -153,7 +154,10 @@ function mergeMcuCatalog(existingWorks) {
     const existing = byTitle.get(key);
     if (existing) {
       if (!existing.year) existing.year = seed.year;
-      if (!existing.timelineOrder) existing.timelineOrder = seed.timelineOrder;
+      existing.releaseOrder = seed.releaseOrder;
+      existing.releaseDate = seed.releaseDate;
+      existing.timelineOrder = seed.timelineOrder;
+      existing.phase = seed.phase;
       existing.series = "MCU";
       if (!existing.type || existing.type === "映画") existing.type = seed.type;
       continue;
@@ -353,6 +357,42 @@ function makeButton(text, className, onClick) {
    作品一覧表示
 ===================================== */
 
+const POSTER_CACHE_KEY = "marvelPosterCacheV1";
+function getCachedPoster(title) {
+  try { return JSON.parse(localStorage.getItem(POSTER_CACHE_KEY) || "{}")[title] || ""; }
+  catch (error) { return ""; }
+}
+async function findWikipediaPoster(title) {
+  let cache = {};
+  try { cache = JSON.parse(localStorage.getItem(POSTER_CACHE_KEY) || "{}"); } catch (error) {}
+  if (Object.prototype.hasOwnProperty.call(cache, title)) return cache[title];
+  const aliases = {
+    "Marvel Studios One Shot: Agent Carter": "Marvel One-Shot: Agent Carter",
+    "I Am Groot S1": "I Am Groot (TV series)", "I Am Groot S2": "I Am Groot (TV series)",
+    "What If…? S1": "What If...? (TV series)", "What If…? S2": "What If...? (TV series)", "What If…? S3": "What If...? (TV series)",
+    "Daredevil S1": "Daredevil (TV series)", "Daredevil S2": "Daredevil (TV series)", "Daredevil S3": "Daredevil (TV series)",
+    "Jessica Jones S1": "Jessica Jones (TV series)", "Jessica Jones S2": "Jessica Jones (TV series)", "Jessica Jones S3": "Jessica Jones (TV series)",
+    "Luke Cage S1": "Luke Cage (TV series)", "Luke Cage S2": "Luke Cage (TV series)",
+    "Iron Fist S1": "Iron Fist (TV series)", "Iron Fist S2": "Iron Fist (TV series)",
+    "The Punisher S1": "The Punisher (TV series)", "The Punisher S2": "The Punisher (TV series)",
+    "The Defenders": "The Defenders (miniseries)", "Marvel Zombies": "Marvel Zombies (TV series)",
+    "Wonder Man": "Wonder Man (miniseries)", "VisionQuest": "VisionQuest (TV series)"
+  };
+  try {
+    const response = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(aliases[title] || title));
+    if (!response.ok) throw new Error("thumbnail unavailable");
+    const data = await response.json();
+    const url = data.thumbnail && data.thumbnail.source ? data.thumbnail.source : "";
+    cache[title] = url;
+    localStorage.setItem(POSTER_CACHE_KEY, JSON.stringify(cache));
+    return url;
+  } catch (error) {
+    cache[title] = "";
+    try { localStorage.setItem(POSTER_CACHE_KEY, JSON.stringify(cache)); } catch (storageError) {}
+    return "";
+  }
+}
+
 function displayWorks() {
   if (!workList) return;
 
@@ -410,37 +450,32 @@ function displayWorks() {
 
     poster.className = "poster-placeholder";
 
+    const img = document.createElement("img");
+    img.alt = work.title + "のポスター";
+    img.loading = "lazy";
+    const fallback = document.createElement("span");
+    fallback.textContent = work.title;
+    img.onerror = () => poster.replaceChildren(fallback);
     if (work.posterUrl) {
-
-      const img = document.createElement("img");
-
       img.src = work.posterUrl;
-      img.alt = `${work.title}のポスター`;
-      img.loading = "lazy";
-
-      img.onerror = () => {
-        poster.replaceChildren();
-
-        const fallback = document.createElement("span");
-
-        fallback.textContent = work.title;
-
-        poster.appendChild(fallback);
-      };
-
       poster.appendChild(img);
-
     } else {
-
-      const title = document.createElement("span");
-
-      title.textContent = work.title;
-
-      poster.appendChild(title);
+      const cached = getCachedPoster(work.title);
+      if (cached) {
+        img.src = cached;
+        poster.appendChild(img);
+      } else {
+        poster.appendChild(fallback);
+        findWikipediaPoster(work.title).then(url => {
+          if (url && poster.isConnected && !work.posterUrl) {
+            img.src = url;
+            poster.replaceChildren(img);
+          }
+        });
+      }
     }
 
-
-    /* タイトル */
+        /* タイトル */
 
     const heading = document.createElement("h3");
 
@@ -454,7 +489,7 @@ function displayWorks() {
     info.className = "work-info";
 
     info.textContent =
-      `${work.year || "公開年不明"} ・ ${work.type}`;
+      `${work.year || "公開年不明"} ・ ${work.type}${work.releaseDate ? " ・ " + work.releaseDate.replace(/-/g, "/") : ""}`;
 
 
     /* シリーズ */
@@ -689,6 +724,7 @@ function startEditing(work) {
   setInputValue("title-input", work.title);
 
   setInputValue("year-input", work.year);
+  setInputValue("release-date-input", work.releaseDate);
 
   setInputValue("new-type-input", work.type);
 
@@ -880,7 +916,7 @@ function openDetail(workId) {
     const p = document.createElement("p");
 
     p.className = "detail-description";
-    p.textContent = work.description;
+    p.textContent = (work.releaseDate ? "公開日：" + work.releaseDate.replace(/-/g, "/") + "\n\n" : "") + work.description;
 
     detailInfo.append(h, p);
   }
@@ -969,6 +1005,8 @@ workForm?.addEventListener("submit", event => {
     title,
 
     year,
+
+    releaseDate: $("release-date-input")?.value || "",
 
     type:
       $("new-type-input")?.value || "映画",
