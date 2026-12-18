@@ -452,6 +452,7 @@ function displayWorks() {
     const card = document.createElement("article");
 
     card.className = "work-card";
+    card.style.setProperty("--card-index", String(workList.children.length % 8));
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", work.title + "の詳細を見る");
