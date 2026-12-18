@@ -3965,3 +3965,77 @@ body {
   .detail-hero { grid-template-columns: minmax(0,1fr); }
   .detail-poster { max-width: 240px; margin-inline: auto; }
 }
+
+
+/* =====================================
+   CINEMATIC HOVER TRAILER PREVIEW
+===================================== */
+.poster-placeholder {
+  position: relative;
+  isolation: isolate;
+  background: #08090c;
+}
+
+.poster-placeholder > img,
+.poster-placeholder > span {
+  position: relative;
+  z-index: 0;
+  transition: opacity .28s ease, transform .55s cubic-bezier(.2,.75,.2,1);
+}
+
+.poster-placeholder.preview-active > img,
+.poster-placeholder.preview-active > span {
+  opacity: .12;
+  transform: scale(1.035);
+}
+
+.poster-preview-frame {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+  background: #000;
+  animation: trailerPreviewIn .38s ease both;
+}
+
+.poster-placeholder.preview-active::after {
+  position: absolute;
+  z-index: 4;
+  right: 9px;
+  bottom: 9px;
+  content: "▶ PREVIEW";
+  padding: 4px 7px;
+  color: #fff;
+  background: rgba(8, 9, 12, .78);
+  border: 1px solid rgba(234, 215, 168, .55);
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  pointer-events: none;
+}
+
+@keyframes trailerPreviewIn {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .poster-preview-frame,
+  .poster-placeholder.preview-active::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-preview-frame,
+  .poster-placeholder > img,
+  .poster-placeholder > span {
+    animation: none;
+    transition: none;
+  }
+}
