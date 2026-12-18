@@ -245,6 +245,11 @@ function updateStatistics() {
   if ($("favorite-count")) {
     $("favorite-count").textContent = favoriteCount;
   }
+
+  const heroCount = $("hero-watched-count");
+  if (heroCount) {
+    heroCount.textContent = watchedCount;
+  }
 }
 
 
@@ -1160,6 +1165,47 @@ $("cancel-edit-button")?.addEventListener(
 
   }
 );
+
+
+/* =====================================
+   MY RECORD クイックフィルター
+===================================== */
+
+function applyQuickFilter(filter) {
+  const statusFilter = $("status-filter");
+  const favoriteFilter = $("favorite-filter");
+
+  if (statusFilter) statusFilter.value = "all";
+  if (favoriteFilter) favoriteFilter.value = "all";
+
+  if (filter === "watched" || filter === "unwatched") {
+    if (statusFilter) statusFilter.value = filter;
+  } else if (filter === "favorite") {
+    if (favoriteFilter) favoriteFilter.value = "favorite";
+  }
+
+  ["search-input", "type-filter", "series-filter"].forEach(id => {
+    const field = $(id);
+    if (field) field.value = id === "search-input" ? "" : "all";
+  });
+
+  displayWorks();
+  document.querySelector(".works")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+document.querySelectorAll(".stat-card[data-quick-filter]").forEach(card => {
+  const activate = () => applyQuickFilter(card.dataset.quickFilter);
+  card.addEventListener("click", activate);
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      activate();
+    }
+  });
+});
 
 
 /* =====================================
