@@ -528,7 +528,7 @@ function displayWorks() {
       work.releaseOrder != null
     ) {
       orderParts.push(
-        `公開順：${work.releaseOrder}`
+        `公開 ${work.releaseOrder}`
       );
     }
 
@@ -537,7 +537,7 @@ function displayWorks() {
       work.timelineOrder != null
     ) {
       orderParts.push(
-        `時系列順：${work.timelineOrder}`
+        `時系列 ${work.timelineOrder}`
       );
     }
 
@@ -565,13 +565,15 @@ function displayWorks() {
     actions.addEventListener("click", event => event.stopPropagation());
 
     const watchedButton = makeButton(
-      work.watched ? "✓ 視聴済み" : "視聴済みにする",
+      work.watched ? "✓ 視聴済" : "未視聴",
       "watched-button",
       () => {
         work.watched = !work.watched;
         updateApp();
       }
     );
+    watchedButton.textContent = work.watched ? "✓ 視聴済み" : "未視聴";
+    watchedButton.setAttribute("aria-label", work.watched ? "未視聴に戻す" : "視聴済みにする");
     watchedButton.setAttribute("aria-pressed", String(Boolean(work.watched)));
 
     const favoriteButton = makeButton(
