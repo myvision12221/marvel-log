@@ -2703,3 +2703,127 @@ body {
 @media (min-width: 1100px) {
   .work-list { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 24px 19px; }
 }
+
+
+/* =========================================================
+   CLEAN CARD LAYOUT — no overlapping detail ribbon
+========================================================= */
+.work-card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding-bottom: 14px;
+  overflow: hidden;
+}
+.work-card::after,
+.work-card:hover::after,
+.work-card:focus-visible::after {
+  content: none !important;
+  display: none !important;
+  transform: none !important;
+}
+.work-card h3,
+.work-card .work-info,
+.work-card .series-label,
+.work-card .order-info,
+.work-card .work-status {
+  position: relative;
+  z-index: 1;
+  max-width: calc(100% - 26px);
+  overflow-wrap: anywhere;
+}
+.work-card h3 {
+  margin: 0 13px 7px;
+  line-height: 1.42;
+  min-height: 2.84em;
+}
+.work-card .work-info {
+  margin-bottom: 7px;
+  line-height: 1.5;
+}
+.work-card .order-info {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.work-card .work-status {
+  margin: auto 13px 0;
+  padding: 9px 0 0;
+  min-height: 30px;
+  line-height: 1.4;
+}
+.work-card .work-buttons {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 42px;
+  grid-template-rows: 36px 36px;
+  gap: 7px;
+  width: auto;
+  margin: 12px 12px 0;
+  padding: 10px 0 0;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.work-card .work-buttons button {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 36px;
+  height: 36px;
+  padding: 6px 8px;
+  border-radius: 3px;
+  font-family: "Roboto", "Noto Sans JP", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.work-card .work-buttons .watched-button {
+  grid-column: 1;
+  grid-row: 1;
+}
+.work-card .work-buttons .favorite-button {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 17px;
+}
+.work-card .work-buttons .edit-button {
+  grid-column: 1;
+  grid-row: 2;
+}
+.work-card .work-buttons .delete-button {
+  grid-column: 2;
+  grid-row: 2;
+}
+.work-card:hover,
+.work-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(230,36,41,.55);
+}
+@media (min-width: 701px) {
+  .work-card { min-height: 0; }
+  .work-card .work-buttons { margin-left: 12px; margin-right: 12px; }
+}
+@media (max-width: 700px) {
+  .work-card h3 { min-height: 2.9em; margin-left: 9px; margin-right: 9px; }
+  .work-card .work-info,
+  .work-card .series-label,
+  .work-card .order-info,
+  .work-card .work-status { max-width: calc(100% - 18px); }
+  .work-card .work-buttons {
+    grid-template-columns: minmax(0,1fr) 36px;
+    grid-template-rows: 35px 35px;
+    gap: 6px;
+    margin: 10px 8px 0;
+    padding-top: 9px;
+  }
+  .work-card .work-buttons button {
+    min-height: 35px;
+    height: 35px;
+    padding: 5px 4px;
+    font-size: 10px;
+  }
+}
