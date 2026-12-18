@@ -907,7 +907,7 @@ function openDetail(workId) {
     iframe.className = "detail-trailer-iframe";
     iframe.src = "https://www.youtube-nocookie.com/embed/" +
       encodeURIComponent(videoId) +
-      "?autoplay=1&mute=1&controls=1&playsinline=1&rel=0&modestbranding=1";
+      "?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&fs=0";
     iframe.title = work.title + " 予告編";
     iframe.loading = "eager";
     iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
