@@ -500,7 +500,38 @@ function displayWorks() {
       }
     }
 
-        /* タイトル */
+        /* Netflix-style hover trailer preview (registered YouTube URLs only) */
+    const previewVideoId = getYouTubeVideoId(work.trailerUrl || "");
+    let previewFrame = null;
+    if (previewVideoId) {
+      card.addEventListener("pointerenter", event => {
+        if (event.pointerType === "touch" || previewFrame) return;
+        previewFrame = document.createElement("iframe");
+        previewFrame.className = "poster-preview-frame";
+        previewFrame.src =
+          "https://www.youtube-nocookie.com/embed/" +
+          encodeURIComponent(previewVideoId) +
+          "?autoplay=1&mute=1&controls=0&loop=1&playlist=" +
+          encodeURIComponent(previewVideoId) +
+          "&playsinline=1&rel=0&modestbranding=1";
+        previewFrame.title = work.title + " 予告編プレビュー";
+        previewFrame.allow = "autoplay; encrypted-media; picture-in-picture";
+        previewFrame.setAttribute("aria-hidden", "true");
+        poster.appendChild(previewFrame);
+        poster.classList.add("preview-active");
+      });
+
+      card.addEventListener("pointerleave", () => {
+        if (previewFrame) {
+          previewFrame.src = "about:blank";
+          previewFrame.remove();
+          previewFrame = null;
+        }
+        poster.classList.remove("preview-active");
+      });
+    }
+
+    /* タイトル */
 
     const heading = document.createElement("h3");
 
