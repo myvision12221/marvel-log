@@ -139,6 +139,15 @@ function mergeMcuCatalog(existingWorks) {
 
   const byTitle = new Map(merged.map(work => [keyOf(work.title), work]));
 
+  // 旧初期データの表記ゆれを同じ作品として扱う
+  const legacyWhatIf = merged.find(work =>
+    keyOf(work.title) === keyOf("What If...?") ||
+    keyOf(work.title) === keyOf("What If…?")
+  );
+  if (legacyWhatIf) {
+    byTitle.set(keyOf("What If…? S1"), legacyWhatIf);
+  }
+
   for (const seed of mcuCatalog) {
     const key = keyOf(seed.title);
     const existing = byTitle.get(key);
@@ -1378,7 +1387,7 @@ async function loadWorksFromCloud() {
 
     // クラウドとローカルの既存記録をまとめ、カタログの未登録作品だけを追加
     const cloudWorks = data.map(fromDbWork);
-    works = mergeMcuCatalog([...cloudWorks, ...works]);
+    works = mergeMcuCatalog(cloudWorks);
 
     if (works.length > 0) {
       const uploadData = works.map(toDbWork);
