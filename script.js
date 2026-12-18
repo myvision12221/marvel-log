@@ -154,10 +154,10 @@ function mergeMcuCatalog(existingWorks) {
     const existing = byTitle.get(key);
     if (existing) {
       if (!existing.year) existing.year = seed.year;
-      if (!existing.releaseOrder) existing.releaseOrder = seed.releaseOrder;
-      if (!existing.releaseDate) existing.releaseDate = seed.releaseDate;
-      if (!existing.timelineOrder) existing.timelineOrder = seed.timelineOrder;
-      if (!existing.phase) existing.phase = seed.phase;
+      existing.releaseOrder = seed.releaseOrder;
+      existing.releaseDate = seed.releaseDate;
+      existing.timelineOrder = seed.timelineOrder;
+      existing.phase = seed.phase;
       existing.series = "MCU";
       if (!existing.type || existing.type === "映画") existing.type = seed.type;
       continue;
