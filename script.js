@@ -1004,8 +1004,11 @@ function openDetail(workId) {
   detailInfo.appendChild(detailActions);
 
 
-  /* モーダル表示 */
+  /* モーダル表示：シネマティックなポップ演出 */
 
+  detailModal.classList.remove("is-opening");
+  void detailModal.offsetWidth;
+  detailModal.classList.add("is-opening");
   detailModal.classList.add("active");
   detailModal.setAttribute("aria-hidden", "false");
 }
