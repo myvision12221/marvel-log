@@ -3066,3 +3066,46 @@ button:active, .hero-cta:active { transform: scale(.98); }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Clickable MY RECORD summary cards */
+.stat-card[data-quick-filter] {
+  cursor: pointer;
+  position: relative;
+  outline: none;
+}
+.stat-card[data-quick-filter]::after {
+  content: "VIEW COLLECTION";
+  display: block;
+  margin-top: 10px;
+  color: #9299a5;
+  font: 700 9px "Roboto Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: .16em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.stat-card[data-quick-filter]:hover::after,
+.stat-card[data-quick-filter]:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+.stat-card[data-quick-filter]:focus-visible {
+  outline: 2px solid #e62429;
+  outline-offset: 4px;
+}
+.marvel-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .2s ease, filter .2s ease;
+}
+.marvel-mark:hover {
+  transform: scale(1.06);
+  filter: brightness(1.18);
+}
+.hero-index #hero-watched-count {
+  color: #fff;
+}
