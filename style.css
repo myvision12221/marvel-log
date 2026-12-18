@@ -204,11 +204,11 @@ footer small{font-size:9px}
 
 
 /* =========================================
-   VERTICAL SHORTS PLAYER — MARVEL LOG
-   9:16 portrait presentation for trailers
+   LANDSCAPE TRAILER FRAME — MARVEL LOG
+   16:9 landscape presentation for card previews
 ========================================= */
 .poster-placeholder{
-  aspect-ratio:9/16;
+  aspect-ratio:16/9;
   background:#050609;
 }
 .poster-preview-frame{
