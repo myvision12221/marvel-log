@@ -559,18 +559,65 @@ function displayWorks() {
       : "未視聴";
 
 
-    /* カード操作は作品詳細画面に集約。カード上にはボタンを表示しない。 */
+    /* カード操作ボタン */
+    const actions = document.createElement("div");
+    actions.className = "work-buttons";
+    actions.addEventListener("click", event => event.stopPropagation());
 
+    const watchedButton = makeButton(
+      work.watched ? "✓ 視聴済み" : "視聴済みにする",
+      "watched-button",
+      () => {
+        work.watched = !work.watched;
+        updateApp();
+      }
+    );
+    watchedButton.setAttribute("aria-pressed", String(Boolean(work.watched)));
+
+    const favoriteButton = makeButton(
+      work.favorite ? "★" : "☆",
+      "favorite-button",
+      () => {
+        work.favorite = !work.favorite;
+        updateApp();
+      }
+    );
+    favoriteButton.setAttribute("aria-label", work.favorite ? "お気に入りを解除" : "お気に入りに追加");
+    favoriteButton.setAttribute("aria-pressed", String(Boolean(work.favorite)));
+
+    const editButton = makeButton(
+      "編集",
+      "edit-button",
+      () => startEditing(work)
+    );
+
+    const deleteButton = makeButton(
+      "削除",
+      "delete-button",
+      async () => {
+        if (!confirm(`「${work.title}」を削除してもよいですか？`)) return;
+        try {
+          await deleteWorkFromCloud(work.id);
+          works = works.filter(item => item.id !== work.id);
+          updateApp();
+          alert("作品を削除しました！");
+        } catch (error) {
+          alert("クラウドから削除できませんでした。作品はそのまま残しています。");
+        }
+      }
+    );
+
+    actions.append(watchedButton, favoriteButton, editButton, deleteButton);
 
     /* カードに追加 */
-
     card.append(
       poster,
       heading,
       info,
       series,
       orderInfo,
-      status
+      status,
+      actions
     );
 
     workList.appendChild(card);
