@@ -900,32 +900,24 @@ function openDetail(workId) {
   detailHero.append(detailPoster, detailHeadingWrap);
   detailInfo.appendChild(detailHero);
 
-  /* TRAILER PLAYER — embed only a user-registered YouTube URL */
-  const trailerSection = document.createElement("section");
-  trailerSection.className = "detail-trailer";
-  const trailerTitle = document.createElement("h3");
-  trailerTitle.textContent = "OFFICIAL TRAILER";
-  trailerSection.appendChild(trailerTitle);
-
-  const trailerFrame = document.createElement("div");
-  trailerFrame.className = "trailer-frame";
+  /* TRAILER IN POSTER POSITION — replace poster with playable trailer */
   const videoId = getYouTubeVideoId(work.trailerUrl || "");
   if (videoId) {
     const iframe = document.createElement("iframe");
-    iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?rel=0&modestbranding=1";
+    iframe.className = "detail-trailer-iframe";
+    iframe.src = "https://www.youtube-nocookie.com/embed/" +
+      encodeURIComponent(videoId) +
+      "?autoplay=1&mute=1&controls=1&playsinline=1&rel=0&modestbranding=1";
     iframe.title = work.title + " 予告編";
-    iframe.loading = "lazy";
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.loading = "eager";
+    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allowFullscreen = true;
-    trailerFrame.appendChild(iframe);
-  } else {
-    const empty = document.createElement("p");
-    empty.textContent = "予告編はまだ登録されていません。公式YouTube動画のURLを作品編集から追加できます。";
-    trailerFrame.appendChild(empty);
+    detailPoster.replaceChildren(iframe);
+    detailPoster.classList.add("has-trailer");
   }
-  trailerSection.appendChild(trailerFrame);
-  detailInfo.appendChild(trailerSection);
+
+
 
 
   /* 基本情報 */
