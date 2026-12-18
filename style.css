@@ -4091,3 +4091,56 @@ body {
     transition: none;
   }
 }
+
+/* =====================================
+   LARGE FOCUSED CARD + DETAIL TRAILER
+===================================== */
+.work-card:hover,
+.work-card:focus-within {
+  z-index: 50;
+  transform: translateY(-7px) scale(1.85);
+  transform-origin: center center;
+  border-color: rgba(230, 36, 41, .9);
+  background: #191b22;
+  box-shadow: 0 24px 60px rgba(0,0,0,.72), 0 0 30px rgba(230,36,41,.18);
+}
+
+.detail-poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  min-height: 0;
+  align-self: stretch;
+  background: #000;
+}
+
+.detail-poster.has-trailer {
+  aspect-ratio: 2 / 3;
+}
+
+.detail-poster .detail-trailer-iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  .work-card:hover,
+  .work-card:focus-within {
+    transform: translateY(-3px) scale(1.04);
+  }
+  .detail-poster {
+    width: min(100%, 300px);
+    margin-inline: auto;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .work-card:hover,
+  .work-card:focus-within {
+    transform: none;
+    box-shadow: none;
+  }
+}
