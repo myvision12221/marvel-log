@@ -4640,3 +4640,239 @@ body {
     transform: none !important;
   }
 }
+
+
+/* =====================================================
+   MARVEL LOG — refined streaming archive UI
+   Final overrides: restrained hover, readable grid, clear hierarchy
+===================================================== */
+:root {
+  --archive-red: #e62429;
+  --archive-panel: #15171d;
+  --archive-line: rgba(255,255,255,.09);
+}
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(230,36,41,.09), transparent 34rem),
+    #08090d;
+}
+main { max-width: 1500px; }
+
+/* Collection panel and section hierarchy */
+.works {
+  overflow: visible !important;
+  padding: clamp(18px,2.5vw,34px) !important;
+  border: 1px solid var(--archive-line) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg,rgba(22,24,31,.98),rgba(12,13,18,.98)) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.24);
+}
+.works .section-heading {
+  margin-bottom: 22px;
+}
+.works .section-kicker {
+  color: #e96b70;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .22em;
+}
+.works > .section-heading h2 {
+  border-left: 3px solid var(--archive-red) !important;
+  padding-left: 14px !important;
+  font-size: clamp(24px,3vw,36px) !important;
+  letter-spacing: .015em;
+}
+.works > .section-heading h2::before,
+.works > .section-heading h2::after { display:none !important; content:none !important; }
+
+/* Search and filters */
+.filter-controls {
+  display: grid !important;
+  grid-template-columns: minmax(220px,1.7fr) repeat(3,minmax(135px,1fr)) !important;
+  gap: 10px !important;
+  margin: 0 0 22px !important;
+}
+.filter-controls input,
+.filter-controls select {
+  min-width: 0;
+  min-height: 43px;
+  padding: 10px 13px;
+  color: #f3f4f6;
+  background: #0d0f14;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.filter-controls input:focus,
+.filter-controls select:focus {
+  border-color: rgba(230,36,41,.75);
+  box-shadow: 0 0 0 3px rgba(230,36,41,.12);
+}
+
+/* Four-column archive grid on desktop */
+#work-list.work-list {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  align-items: stretch;
+  gap: 22px 18px !important;
+  width: 100%;
+  margin: 0;
+  padding: 12px 5px 22px;
+  overflow: visible !important;
+  isolation: isolate;
+}
+
+/* Uniform cards: no layout jump on hover */
+#work-list .work-card,
+#work-list .work-card:hover,
+#work-list .work-card:focus-within {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0 0 13px;
+  overflow: hidden;
+  transform: none !important;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 8px;
+  background: linear-gradient(160deg,#1b1e27,#111319 76%);
+  box-shadow: 0 7px 22px rgba(0,0,0,.25);
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease,
+    background .22s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  #work-list .work-card:hover,
+  #work-list .work-card:focus-within {
+    z-index: 8;
+    transform: translateY(-3px) scale(1.025) !important;
+    border-color: rgba(230,36,41,.48);
+    background: linear-gradient(160deg,#222630,#15171e 76%);
+    box-shadow: 0 13px 30px rgba(0,0,0,.52), 0 0 0 1px rgba(230,36,41,.08);
+  }
+}
+
+/* Landscape preview area stays contained */
+#work-list .poster-placeholder,
+#work-list .work-card:hover .poster-placeholder,
+#work-list .work-card:focus-within .poster-placeholder {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 13px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 7px 7px 0 0;
+  background: #050609;
+}
+#work-list .poster-placeholder > img,
+#work-list .work-card:hover .poster-placeholder > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none !important;
+}
+#work-list .poster-preview-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  border: 0;
+  pointer-events: none;
+}
+
+/* Typography and controls never scale or stretch */
+#work-list .work-card h3 {
+  margin: 0 13px 7px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: .005em;
+}
+#work-list .work-card .work-info,
+#work-list .work-card .order-info,
+#work-list .work-card .work-status,
+#work-list .work-card .series-label {
+  margin-left: 13px;
+  margin-right: 13px;
+  font-size: 10px;
+  line-height: 1.55;
+}
+#work-list .work-card .series-label {
+  align-self: flex-start;
+  padding: 3px 7px;
+  border: 1px solid rgba(230,36,41,.28);
+  border-radius: 3px;
+  color: #f08084;
+  letter-spacing: .06em;
+}
+#work-list .work-card .work-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: auto 10px 0;
+  padding-top: 12px;
+}
+#work-list .work-card .work-buttons button {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 30px;
+  padding: 6px 9px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: none !important;
+}
+
+/* A thin red accent, not a second decorative stripe */
+#work-list .work-card::after { pointer-events:none; }
+
+/* Tablet and mobile */
+@media (max-width: 1050px) {
+  .filter-controls {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  }
+  .filter-controls input { grid-column: 1 / -1; }
+  #work-list.work-list { grid-template-columns: repeat(3,minmax(0,1fr)) !important; }
+}
+@media (max-width: 700px) {
+  .works { padding: 14px 10px !important; }
+  .filter-controls { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 7px !important; }
+  .filter-controls input { grid-column: 1 / -1; }
+  #work-list.work-list {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 13px 9px !important;
+    padding: 8px 1px 16px;
+  }
+  #work-list .work-card:hover,
+  #work-list .work-card:focus-within {
+    transform: none !important;
+  }
+  #work-list .work-card h3 { margin-inline: 9px; font-size: 12px; }
+  #work-list .work-card .work-info,
+  #work-list .work-card .order-info,
+  #work-list .work-card .work-status,
+  #work-list .work-card .series-label { margin-inline: 9px; }
+  #work-list .work-card .work-buttons { margin-inline: 7px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #work-list .work-card { transition:none !important; }
+}
