@@ -4390,11 +4390,9 @@ body {
 }
 
 /* =========================================
-   FIX: RESTORE HOVER MOTION + SINGLE COLLECTION RULE
+   HOVER: 横幅を2倍に拡大し、カーソルが外れたら元に戻す
 ========================================= */
-.work-card,
-.work-card:hover,
-.work-card:focus-within {
+.work-card {
   grid-column: auto;
   transform-origin: center center;
   transition:
@@ -4403,18 +4401,18 @@ body {
     border-color .28s ease;
 }
 
-.work-card:hover,
-.work-card:focus-within {
-  z-index: 80;
-  grid-column: auto;
-  transform: translateY(-7px) scaleX(2) !important;
-  border-color: rgba(255,255,255,.24);
-  box-shadow: 0 20px 48px rgba(0,0,0,.78), 0 0 0 1px rgba(255,255,255,.07);
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover {
+    z-index: 80;
+    grid-column: auto;
+    transform: translateY(-7px) scaleX(2) !important;
+    border-color: rgba(255,255,255,.24);
+    box-shadow: 0 20px 48px rgba(0,0,0,.78), 0 0 0 1px rgba(255,255,255,.07);
+  }
 }
 
 .work-card .poster-placeholder,
-.work-card:hover .poster-placeholder,
-.work-card:focus-within .poster-placeholder {
+.work-card:hover .poster-placeholder {
   aspect-ratio: 16 / 9;
   width: 100%;
   margin: 0 0 12px;
@@ -4447,15 +4445,13 @@ body {
 }
 
 @media (max-width: 700px) {
-  .work-card:hover,
-  .work-card:focus-within {
+  .work-card:hover {
     transform: translateY(-3px) scaleX(1.04) !important;
   }
 }
 
 @media (hover: none), (pointer: coarse) {
-  .work-card:hover,
-  .work-card:focus-within {
+  .work-card:hover {
     transform: none !important;
   }
 }
