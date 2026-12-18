@@ -248,7 +248,12 @@ function updateStatistics() {
 
   const heroCount = $("hero-watched-count");
   if (heroCount) {
-    heroCount.textContent = watchedCount;
+    heroCount.textContent = String(watchedCount).padStart(2, "0");
+  }
+
+  const heroTotal = $("hero-total-count");
+  if (heroTotal) {
+    heroTotal.textContent = String(works.length).padStart(2, "0");
   }
 }
 

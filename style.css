@@ -3109,3 +3109,31 @@ button:active, .hero-cta:active { transform: scale(.98); }
 .hero-index #hero-watched-count {
   color: #fff;
 }
+
+
+/* CARD STATUS SPACING — keep watched label clear of card edges */
+.work-card .work-status {
+  display: block !important;
+  flex: 0 0 auto !important;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: auto;
+  max-width: none !important;
+  min-height: 36px;
+  margin: 12px 13px 5px !important;
+  padding: 8px 0 10px !important;
+  line-height: 1.5 !important;
+  overflow: visible;
+  border: 0;
+}
+.work-card .work-buttons {
+  flex-shrink: 0;
+  margin-top: 8px !important;
+}
+@media (max-width: 700px) {
+  .work-card .work-status {
+    min-height: 34px;
+    margin: 10px 9px 5px !important;
+    padding: 7px 0 9px !important;
+  }
+}
