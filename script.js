@@ -565,7 +565,7 @@ function displayWorks() {
     actions.addEventListener("click", event => event.stopPropagation());
 
     const watchedButton = makeButton(
-      work.watched ? "✓ 視聴済み" : "視聴済みにする",
+      work.watched ? "✓ 視聴済" : "未視聴",
       "watched-button",
       () => {
         work.watched = !work.watched;
