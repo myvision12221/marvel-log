@@ -154,8 +154,8 @@ function mergeMcuCatalog(existingWorks) {
     if (existing) {
       if (!existing.year) existing.year = seed.year;
       if (!existing.timelineOrder) existing.timelineOrder = seed.timelineOrder;
-      if (!existing.series) existing.series = "MCU";
-      if (!existing.type) existing.type = seed.type;
+      existing.series = "MCU";
+      if (!existing.type || existing.type === "映画") existing.type = seed.type;
       continue;
     }
     const added = { ...seed };
