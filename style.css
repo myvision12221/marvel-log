@@ -4390,30 +4390,45 @@ body {
 }
 
 /* =========================================
-   NETFLIX STYLE: equal cards + wide hover panel
-   カード本体は横方向に広げ、文字やボタンは拡大しない
+   NETFLIX STYLE: horizontal shelf + compact hover expansion
+   カードは均一サイズ。ホバー時は幅だけ約1.4倍にする
 ========================================= */
 .work-list {
+  display: flex !important;
+  flex-wrap: nowrap !important;
   align-items: stretch;
-  overflow: visible;
-}
-
-.work-card {
-  box-sizing: border-box;
+  gap: 16px !important;
   width: 100%;
-  min-width: 0;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+  margin: 0;
+  padding: 18px 8px 28px;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 8px;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(230,36,41,.65) rgba(255,255,255,.06);
+}
+.work-list::-webkit-scrollbar { height: 8px; }
+.work-list::-webkit-scrollbar-track { background: rgba(255,255,255,.05); border-radius: 20px; }
+.work-list::-webkit-scrollbar-thumb { background: rgba(230,36,41,.65); border-radius: 20px; }
+
+.work-card,
+.work-card:hover {
+  box-sizing: border-box;
   position: relative;
-  grid-column: auto !important;
+  flex: 0 0 clamp(190px,18.5vw,248px);
+  width: auto;
+  min-width: 0;
+  margin-left: 0;
   transform: none !important;
   transform-origin: center center;
   transition:
-    width .36s cubic-bezier(.2,.8,.2,1),
-    margin-left .36s cubic-bezier(.2,.8,.2,1),
-    box-shadow .36s ease,
-    border-color .28s ease;
+    flex-basis .32s cubic-bezier(.2,.8,.2,1),
+    box-shadow .32s ease,
+    border-color .25s ease;
+  scroll-snap-align: start;
 }
 
 .work-card .poster-placeholder {
@@ -4444,49 +4459,38 @@ body {
   border: 0;
 }
 
-/* ホバー時はカードの幅だけを約2倍に。中の文字・ボタンは拡大しない */
 @media (hover: hover) and (pointer: fine) {
   .work-card:hover {
     z-index: 120;
-    width: 200%;
-    margin-left: -50%;
+    flex-basis: clamp(270px,25.5vw,340px);
     transform: none !important;
     border-color: rgba(255,255,255,.24);
     background: #181818;
-    box-shadow: 0 22px 55px rgba(0,0,0,.82), 0 0 0 1px rgba(255,255,255,.08);
+    box-shadow: 0 18px 42px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.08);
   }
 }
 
+/* テキスト・作品情報・ボタンは通常サイズを維持 */
 .work-card h3,
 .work-card .work-info,
 .work-card .order-info,
 .work-card .work-status,
-.work-card .series-label {
-  flex-shrink: 0;
+.work-card .series-label,
+.work-card .work-buttons,
+.work-card .work-buttons button {
   transform: none !important;
+  flex-shrink: 0;
 }
-
 .work-card .work-buttons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
   align-items: center;
   gap: 6px;
-  margin-top: auto;
 }
-
 .work-card .work-buttons button {
   flex: 0 0 auto;
   width: auto;
   white-space: nowrap;
-  transform: none !important;
-}
-
-.work-card:hover .work-info,
-.work-card:hover .order-info,
-.work-card:hover .work-status {
-  opacity: 1;
-  visibility: visible;
 }
 
 /* THE COLLECTION見出しの赤い縦線は1本だけ */
@@ -4502,18 +4506,12 @@ body {
 }
 
 @media (max-width: 700px) {
+  .work-list {
+    gap: 10px !important;
+    padding: 12px 5px 22px;
+  }
   .work-card,
   .work-card:hover {
-    width: 100%;
-    margin-left: 0;
-    transform: none !important;
-  }
-}
-
-@media (hover: none), (pointer: coarse) {
-  .work-card:hover {
-    width: 100%;
-    margin-left: 0;
-    box-shadow: none;
+    flex-basis: min(43vw,190px);
   }
 }
