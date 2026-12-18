@@ -111,7 +111,8 @@ function loadWorks() {
         description: work.description || "",
         watchedDate: work.watchedDate || "",
         review: work.review || "",
-        posterUrl: work.posterUrl || ""
+        posterUrl: work.posterUrl || "",
+        trailerUrl: work.trailerUrl || ""
       }));
 
   } catch (error) {
@@ -734,6 +735,7 @@ function startEditing(work) {
   setInputValue("review-input", work.review);
 
   setInputValue("poster-input", work.posterUrl);
+  setInputValue("trailer-input", work.trailerUrl);
 
 
   /* 視聴状況 */
@@ -771,6 +773,24 @@ function startEditing(work) {
 /* =====================================
    作品詳細表示
 ===================================== */
+
+function getYouTubeVideoId(value) {
+  try {
+    const url = new URL(value);
+    const host = url.hostname.replace(/^www\./, "").toLowerCase();
+    let id = "";
+    if (host === "youtu.be") {
+      id = url.pathname.split("/").filter(Boolean)[0] || "";
+    } else if (["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)) {
+      if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
+      else if (/^\/(embed|shorts|live)\//.test(url.pathname)) id = url.pathname.split("/")[2] || "";
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+  } catch {
+    return "";
+  }
+}
+
 
 function appendDetailLine(parent, label, value) {
   if (
@@ -846,6 +866,33 @@ function openDetail(workId) {
   detailHeadingWrap.append(detailEyebrow, heading);
   detailHero.append(detailPoster, detailHeadingWrap);
   detailInfo.appendChild(detailHero);
+
+  /* TRAILER PLAYER — embed only a user-registered YouTube URL */
+  const trailerSection = document.createElement("section");
+  trailerSection.className = "detail-trailer";
+  const trailerTitle = document.createElement("h3");
+  trailerTitle.textContent = "OFFICIAL TRAILER";
+  trailerSection.appendChild(trailerTitle);
+
+  const trailerFrame = document.createElement("div");
+  trailerFrame.className = "trailer-frame";
+  const videoId = getYouTubeVideoId(work.trailerUrl || "");
+  if (videoId) {
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?rel=0&modestbranding=1";
+    iframe.title = work.title + " 予告編";
+    iframe.loading = "lazy";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+    trailerFrame.appendChild(iframe);
+  } else {
+    const empty = document.createElement("p");
+    empty.textContent = "予告編はまだ登録されていません。公式YouTube動画のURLを作品編集から追加できます。";
+    trailerFrame.appendChild(empty);
+  }
+  trailerSection.appendChild(trailerFrame);
+  detailInfo.appendChild(trailerSection);
 
 
   /* 基本情報 */
@@ -1111,7 +1158,10 @@ workForm?.addEventListener("submit", event => {
       $("watched-input")?.value === "true",
 
     posterUrl:
-      $("poster-input")?.value.trim() || ""
+      $("poster-input")?.value.trim() || "",
+
+    trailerUrl:
+      $("trailer-input")?.value.trim() || ""
   };
 
 
@@ -1510,7 +1560,8 @@ function fromDbWork(work) {
 
     watchedDate: work.watched_date || "",
     review: work.review || "",
-    posterUrl: work.poster || ""
+    posterUrl: work.poster || "",
+    trailerUrl: work.trailer_url || ""
   };
 }
 /* =====================================
