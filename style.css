@@ -4039,3 +4039,55 @@ body {
     transition: none;
   }
 }
+
+/* =====================================
+   HOVER SELECTED CARD — ENLARGED FOCUS
+===================================== */
+.work-list {
+  position: relative;
+  isolation: isolate;
+  gap: 22px;
+}
+
+.work-card {
+  position: relative;
+  z-index: 1;
+  transform-origin: center center;
+  transition:
+    transform .32s cubic-bezier(.2,.75,.2,1),
+    border-color .25s ease,
+    box-shadow .32s ease,
+    background .25s ease;
+}
+
+.work-card:hover,
+.work-card:focus-within {
+  z-index: 20;
+  transform: translateY(-5px) scale(1.065);
+  border-color: rgba(230, 36, 41, .82);
+  background: #191b22;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, .58),
+    0 0 0 1px rgba(230, 36, 41, .16),
+    0 0 28px rgba(230, 36, 41, .12);
+}
+
+/* PREVIEWの文字ラベルは表示しない（動画プレビューは維持） */
+.poster-placeholder.preview-active::after {
+  content: none !important;
+  display: none !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .work-card:hover,
+  .work-card:focus-within {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card {
+    transition: none;
+  }
+}
