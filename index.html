@@ -80,23 +80,6 @@
       </form>
     </section>
 
-    <!-- ログイン中のユーザー情報 -->
-    <section id="user-section" hidden>
-      <p>ログイン中：<span id="user-email"></span></p>
-      <button id="logout-button" type="button">
-        ログアウト
-      </button>
-    </section>
-
-    <!-- ウェルカム -->
-    <section class="welcome">
-      <p class="welcome-kicker">YOUR MARVEL ARCHIVE / PERSONAL COLLECTION</p>
-      <h2>ひとつひとつの物語を、<span>あなたの記録</span>に。</h2>
-      <p>
-        映画・ドラマ・アニメをひとつのアーカイブに。
-        視聴状況やお気に入り、感想を自分だけのログに残そう。
-      </p>
-    </section>
 
     <!-- 統計 -->
     <section class="statistics" aria-labelledby="stats-heading">
@@ -419,6 +402,23 @@
 
       </form>
 
+    </section>
+
+    <!-- ARCHIVE FOOTNOTE / ACCOUNT -->
+    <section class="archive-bottom">
+      <section class="welcome">
+        <p class="welcome-kicker">YOUR MARVEL ARCHIVE / PERSONAL COLLECTION</p>
+        <h2>ひとつひとつの物語を、<span>あなたの記録</span>に。</h2>
+        <p>
+          映画・ドラマ・アニメをひとつのアーカイブに。
+          視聴状況やお気に入り、感想を自分だけのログに残そう。
+        </p>
+      </section>
+      <section id="user-section" class="user-section-bottom" hidden>
+        <p class="account-label">PERSONAL ARCHIVE ACCOUNT</p>
+        <p>ログイン中：<span id="user-email"></span></p>
+        <button id="logout-button" type="button">ログアウト</button>
+      </section>
     </section>
 
   </main>
