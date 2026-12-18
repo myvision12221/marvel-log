@@ -4390,10 +4390,12 @@ body {
 }
 
 /* =========================================
-   HOVER: 横幅を2倍に拡大し、カーソルが外れたら元に戻す
+   NETFLIX STYLE: hoverで浮き上がるプレビューカード
+   周囲のカードの位置は動かさず、カーソルが外れると元に戻る
 ========================================= */
 .work-card {
-  grid-column: auto;
+  grid-column: auto !important;
+  position: relative;
   transform-origin: center center;
   transition:
     transform .38s cubic-bezier(.2,.8,.2,1),
@@ -4403,11 +4405,12 @@ body {
 
 @media (hover: hover) and (pointer: fine) {
   .work-card:hover {
-    z-index: 80;
-    grid-column: auto;
-    transform: translateY(-7px) scaleX(2) !important;
+    z-index: 120;
+    grid-column: auto !important;
+    transform: translateY(-8px) scale(1.52) !important;
     border-color: rgba(255,255,255,.24);
-    box-shadow: 0 20px 48px rgba(0,0,0,.78), 0 0 0 1px rgba(255,255,255,.07);
+    background: #181818;
+    box-shadow: 0 22px 55px rgba(0,0,0,.82), 0 0 0 1px rgba(255,255,255,.08);
   }
 }
 
@@ -4418,6 +4421,7 @@ body {
   margin: 0 0 12px;
   overflow: hidden;
   background: #050505;
+  border-radius: 8px 8px 0 0;
 }
 
 .work-card .poster-preview-frame {
@@ -4428,8 +4432,21 @@ body {
   height: 100%;
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   border: 0;
+}
+
+.work-card:hover .work-info,
+.work-card:hover .order-info,
+.work-card:hover .work-status {
+  opacity: 1;
+  visibility: visible;
+}
+
+.work-card .work-info,
+.work-card .order-info,
+.work-card .work-status {
+  transition: opacity .2s ease;
 }
 
 /* THE COLLECTION見出しの赤い縦線は1本だけ */
@@ -4446,12 +4463,13 @@ body {
 
 @media (max-width: 700px) {
   .work-card:hover {
-    transform: translateY(-3px) scaleX(1.04) !important;
+    transform: translateY(-3px) scale(1.03) !important;
   }
 }
 
 @media (hover: none), (pointer: coarse) {
   .work-card:hover {
     transform: none !important;
+    box-shadow: none !important;
   }
 }
