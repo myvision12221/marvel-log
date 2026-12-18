@@ -15,7 +15,7 @@
   <!-- CINEMATIC MARVEL HEADER -->
   <header class="site-header">
     <div class="marvel-topbar">
-      <span class="marvel-mark">MARVEL</span>
+      <a class="marvel-mark" href="https://www.marvel.com/" target="_blank" rel="noopener noreferrer" aria-label="MARVEL公式サイトを新しいタブで開く">MARVEL</a>
       <span class="topbar-caption">YOUR UNIVERSE. YOUR STORY.</span>
       <span class="topbar-edition">PERSONAL ARCHIVE / 001</span>
     </div>
@@ -29,7 +29,7 @@
         <a class="hero-cta" href="#works-heading">EXPLORE THE COLLECTION <span>↘</span></a>
       </div>
       <div class="hero-side-note">EST. 2008<br>AND BEYOND</div>
-      <div class="hero-index">01 <span>/</span> 81</div>
+      <div class="hero-index"><span id="hero-watched-count">0</span> <span>/</span> 81</div>
     </div>
     <div class="hero-bottomline"><span>MARVEL STUDIOS</span><span>FILM / SERIES / ANIMATION</span><span>WATCH · TRACK · REMEMBER</span></div>
   </header>
@@ -87,19 +87,19 @@
 
       <div class="stats-container">
 
-        <article class="stat-card">
+        <article class="stat-card" data-quick-filter="watched" role="button" tabindex="0" aria-label="視聴済み作品を表示">
           <p>視聴済み</p>
           <h3 id="watched-count">0</h3>
           <span>WATCHED</span>
         </article>
 
-        <article class="stat-card">
+        <article class="stat-card" data-quick-filter="unwatched" role="button" tabindex="0" aria-label="未視聴作品を表示">
           <p>未視聴</p>
           <h3 id="unwatched-count">0</h3>
           <span>TO WATCH</span>
         </article>
 
-        <article class="stat-card">
+        <article class="stat-card" data-quick-filter="favorite" role="button" tabindex="0" aria-label="お気に入り作品を表示">
           <p>お気に入り</p>
           <h3 id="favorite-count">0</h3>
           <span>FAVORITES</span>
