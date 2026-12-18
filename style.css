@@ -2827,3 +2827,78 @@ body {
     font-size: 10px;
   }
 }
+
+
+/* FINAL CARD CLEANUP — prevent hover label from overlapping card controls */
+.work-card {
+  position: relative;
+  padding-bottom: 14px !important;
+  overflow: hidden;
+}
+.work-card::after,
+.work-card:hover::after,
+.work-card:focus-visible::after {
+  content: none !important;
+  display: none !important;
+  transform: none !important;
+}
+.work-card .work-buttons {
+  position: relative;
+  z-index: 1;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+  gap: 7px !important;
+  margin: 12px 12px 0 !important;
+  padding: 10px 0 0 !important;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.work-card .work-buttons button {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  margin: 0 !important;
+  padding: 6px 5px !important;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  font-family: "Roboto", "Noto Sans JP", sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+.work-card .work-buttons .watched-button,
+.work-card .work-buttons .favorite-button,
+.work-card .work-buttons .edit-button,
+.work-card .work-buttons .delete-button {
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+.work-card .work-buttons .favorite-button {
+  font-size: 17px !important;
+}
+.work-card .work-status {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+@media (max-width: 700px) {
+  .work-card .work-buttons {
+    margin: 10px 8px 0 !important;
+    gap: 6px !important;
+  }
+  .work-card .work-buttons button {
+    min-height: 33px;
+    padding: 5px 3px !important;
+    font-size: 9px !important;
+  }
+  .work-card .work-buttons .favorite-button {
+    font-size: 16px !important;
+  }
+}
