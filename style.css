@@ -3627,3 +3627,271 @@ footer { color: #8d929e; border-top: 1px solid var(--stream-line); }
     filter: none !important;
   }
 }
+
+
+/* ==========================================================
+   MARVEL LOG — ACTION BLOCKBUSTER EXPERIENCE
+   Cinematic lighting, energy trails and restrained motion
+========================================================== */
+:root {
+  --action-red: #f12632;
+  --action-orange: #ff7045;
+  --action-cyan: #68cfff;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(230,36,41,.17), transparent 34rem),
+    radial-gradient(ellipse at 88% 48%, rgba(31,91,142,.10), transparent 38rem),
+    linear-gradient(180deg,#08090d 0%,#0b0c12 48%,#08090d 100%) !important;
+  background-attachment: fixed !important;
+}
+.site-header {
+  min-height: min(760px,82vw);
+  background:
+    linear-gradient(90deg,rgba(4,5,9,.98) 0%,rgba(4,5,9,.78) 45%,rgba(4,5,9,.18) 100%),
+    linear-gradient(0deg,#08090d 0%,transparent 42%),
+    radial-gradient(ellipse at 78% 46%,rgba(230,36,41,.27),transparent 30rem),
+    radial-gradient(ellipse at 82% 52%,rgba(55,118,170,.14),transparent 43rem),
+    #08090d !important;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: .42;
+  background:
+    linear-gradient(116deg,transparent 0 47%,rgba(255,255,255,.075) 47.15%,transparent 47.5%),
+    linear-gradient(116deg,transparent 0 63%,rgba(230,36,41,.20) 63.1%,transparent 63.45%),
+    repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.012) 6px);
+  mask-image: linear-gradient(90deg,transparent 10%,#000 65%,#000);
+  animation: actionAtmosphere 12s ease-in-out infinite alternate;
+}
+.marvel-topbar, .hero-stage, .hero-bottomline { z-index: 1; }
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: clamp(280px,42vw,610px);
+  aspect-ratio: 1;
+  right: 4%;
+  top: 50%;
+  border: 1px solid rgba(230,36,41,.22);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 0 22px rgba(230,36,41,.025),
+    0 0 0 58px rgba(255,255,255,.018),
+    0 0 90px rgba(230,36,41,.13),
+    inset 0 0 75px rgba(230,36,41,.08);
+  animation: reactorPulse 6s ease-in-out infinite;
+}
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 8%;
+  top: 50%;
+  width: clamp(180px,29vw,410px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: conic-gradient(from 0deg,transparent 0 72%,rgba(230,36,41,.26) 82%,transparent 91%);
+  mask: radial-gradient(circle,transparent 64%,#000 65% 66%,transparent 67%);
+  animation: reactorSpin 24s linear infinite;
+}
+.hero-copy { width: min(760px,76%); }
+.site-header h1 {
+  font-size: clamp(64px,11.5vw,158px);
+  letter-spacing: -.085em;
+  text-shadow: 0 8px 0 rgba(0,0,0,.22),0 24px 70px rgba(0,0,0,.72);
+}
+.site-header h1 em {
+  color: #f12a35;
+  text-shadow: 0 0 34px rgba(241,42,53,.23);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff6870;
+}
+.eyebrow::before {
+  content: "";
+  width: 25px;
+  height: 2px;
+  background: var(--action-red);
+  box-shadow: 0 0 12px rgba(241,38,50,.8);
+}
+.hero-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 56px;
+  background: linear-gradient(105deg,#f12b36 0%,#bd101b 58%,#8f1018 100%);
+  box-shadow: 0 12px 32px rgba(230,36,41,.24),inset 0 1px rgba(255,255,255,.22);
+}
+.hero-cta::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(105deg,transparent 25%,rgba(255,255,255,.26) 48%,transparent 68%);
+  transform: translateX(-120%);
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.hero-cta:hover::after { transform: translateX(120%); }
+.hero-index {
+  text-shadow: 0 0 32px rgba(255,255,255,.2);
+}
+.hero-index span:first-child { color: #fff; }
+.hero-index span:nth-child(2) { color: var(--action-red); }
+.archive-nav {
+  box-shadow: 0 8px 28px rgba(0,0,0,.24);
+}
+.archive-nav a {
+  position: relative;
+  transition: color .25s ease;
+}
+.archive-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 0;
+  height: 2px;
+  background: var(--action-red);
+  box-shadow: 0 0 12px rgba(241,38,50,.8);
+  transition: right .28s ease;
+}
+.archive-nav a:hover::after { right: 0; }
+.stat-card {
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.035),transparent 58%),
+    linear-gradient(145deg,#191c25,#101117);
+}
+.stat-card::after {
+  content: "";
+  position: absolute;
+  top: -80%;
+  left: -40%;
+  width: 55%;
+  height: 260%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  transform: rotate(24deg) translateX(-150%);
+}
+.stat-card:hover::after {
+  opacity: 1;
+  transform: rotate(24deg) translateX(360%);
+  transition: transform .8s ease,opacity .2s ease;
+}
+.works {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(230,36,41,.065),transparent 32rem),
+    linear-gradient(145deg,rgba(20,22,29,.98),rgba(10,11,16,.99));
+}
+.works::before {
+  content: "MARVEL ARCHIVE";
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  color: rgba(255,255,255,.025);
+  font-size: clamp(28px,5vw,66px);
+  font-weight: 1000;
+  letter-spacing: -.06em;
+  pointer-events: none;
+}
+.section-kicker { position: relative; }
+.section-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 17px;
+  height: 2px;
+  margin: 0 8px 3px 0;
+  background: var(--action-red);
+}
+.work-card {
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.035),transparent 45%),
+    linear-gradient(155deg,#20232d,#101117 76%);
+  border-color: rgba(255,255,255,.075);
+}
+.work-card::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg,var(--action-red),var(--action-orange),transparent);
+  box-shadow: 0 0 14px rgba(241,38,50,.65);
+  transition: width .38s ease;
+}
+.work-card:hover::before, .work-card:focus-visible::before { width: 100%; }
+.poster-placeholder {
+  background:
+    radial-gradient(circle at 50% 35%,rgba(230,36,41,.25),transparent 45%),
+    linear-gradient(145deg,#321218,#11141d);
+}
+.work-card:hover .poster-placeholder img {
+  transform: scale(1.09);
+  filter: saturate(1.2) contrast(1.04) brightness(1.07);
+}
+.work-card .work-buttons button {
+  transition: transform .22s ease,filter .22s ease,box-shadow .22s ease !important;
+}
+.work-card .work-buttons button:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,.28);
+}
+.add-work-form {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(230,36,41,.09),transparent 28rem),
+    linear-gradient(145deg,#171a22,#101117);
+}
+.add-work-form::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg,var(--action-red),transparent 72%);
+}
+.detail-modal.active .detail-content {
+  box-shadow: 0 0 0 1px rgba(230,36,41,.18),0 30px 100px rgba(0,0,0,.75),0 0 90px rgba(230,36,41,.10);
+}
+.detail-poster {
+  box-shadow: 0 24px 60px rgba(0,0,0,.62),0 0 32px rgba(230,36,41,.15);
+}
+@keyframes reactorPulse {
+  0%,100% { opacity: .58; scale: .98; }
+  50% { opacity: 1; scale: 1.025; }
+}
+@keyframes reactorSpin { to { rotate: 360deg; } }
+@keyframes actionAtmosphere {
+  0% { opacity: .22; transform: translate3d(-.5%,0,0); }
+  100% { opacity: .48; transform: translate3d(.5%,0,0); }
+}
+@media (max-width:700px) {
+  .hero-stage::before { right: -28%; width: 82vw; }
+  .hero-stage::after { right: -17%; width: 62vw; }
+  .hero-copy { width: 100%; }
+  .site-header h1 { font-size: clamp(54px,14vw,92px); }
+  .works::before { top: 12px; right: 12px; font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header::after, .hero-stage::before, .hero-stage::after,
+  .stat-card::after { animation: none !important; }
+  .hero-cta::after, .archive-nav a::after, .work-card::before {
+    transition: none !important;
+  }
+}
