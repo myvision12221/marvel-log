@@ -155,6 +155,8 @@ function mergeMcuCatalog(existingWorks) {
     const existing = byTitle.get(key);
     if (existing) {
       if (!existing.year) existing.year = seed.year;
+      // Keep newly added official trailer links in sync with saved browser records.
+      if (seed.trailerUrl && !existing.trailerUrl) existing.trailerUrl = seed.trailerUrl;
       existing.releaseOrder = seed.releaseOrder;
       existing.releaseDate = seed.releaseDate;
       existing.timelineOrder = seed.timelineOrder;
