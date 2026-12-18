@@ -1385,9 +1385,17 @@ async function loadWorksFromCloud() {
       throw error;
     }
 
-    // クラウドとローカルの既存記録をまとめ、カタログの未登録作品だけを追加
-    const cloudWorks = data.map(fromDbWork);
-    works = mergeMcuCatalog(cloudWorks);
+    // クラウドに作品がある場合はクラウドの記録を優先し、未登録カタログだけ追加
+    if (data.length > 0) {
+      works = mergeMcuCatalog(data.map(fromDbWork));
+    } else {
+      // 初回ログイン時は、従来のローカル作品をクラウドへ移行してからカタログを統合
+      const alreadyMigrated =
+        localStorage.getItem(migrationKey) === "true";
+      works = alreadyMigrated
+        ? mergeMcuCatalog([])
+        : mergeMcuCatalog(works);
+    }
 
     if (works.length > 0) {
       const uploadData = works.map(toDbWork);
