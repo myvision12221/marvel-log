@@ -4596,3 +4596,47 @@ body {
     padding: 12px 2px 20px;
   }
 }
+
+
+/* Netflix風：控えめに浮き上がり、左右のカードに少し重なる */
+.works {
+  overflow: visible !important;
+}
+.work-list {
+  position: relative;
+  isolation: isolate;
+  overflow: visible !important;
+  padding: 22px 10px 30px;
+}
+.work-card {
+  transform: scale(1) !important;
+  transform-origin: center center;
+  transition:
+    transform .28s cubic-bezier(.2,.8,.2,1),
+    box-shadow .28s ease,
+    border-color .25s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover {
+    z-index: 30;
+    transform: translateY(-5px) scale(1.10) !important;
+    box-shadow: 0 16px 38px rgba(0,0,0,.72), 0 0 0 1px rgba(255,255,255,.09);
+  }
+  /* 端のカードは画面外へはみ出しにくいように */
+  .work-card:nth-child(4n + 1) { transform-origin: left center; }
+  .work-card:nth-child(4n) { transform-origin: right center; }
+  .work-card:nth-child(4n + 1):hover,
+  .work-card:nth-child(4n):hover {
+    transform: translateY(-5px) scale(1.10) !important;
+  }
+}
+@media (max-width: 1000px) and (min-width: 701px) {
+  .work-card:nth-child(4n + 1),
+  .work-card:nth-child(4n) { transform-origin: center center; }
+}
+@media (max-width: 700px) {
+  .work-card,
+  .work-card:hover {
+    transform: none !important;
+  }
+}
