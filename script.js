@@ -89,7 +89,7 @@ function loadWorks() {
 
         year: Number(work.year) || "",
 
-        type: ["映画", "ドラマ", "アニメ"].includes(work.type)
+        type: ["映画", "ドラマ", "アニメ", "短編"].includes(work.type)
           ? work.type
           : "映画",
 
@@ -125,6 +125,52 @@ function loadWorks() {
 ===================================== */
 
 let works = loadWorks();
+let mcuCatalog = [];
+
+function mergeMcuCatalog(existingWorks) {
+  const merged = [...existingWorks];
+  const keyOf = title => String(title || "")
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[：:]/g, "")
+    .replace(/season\s*(\d+)/g, "s$1")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const byTitle = new Map(merged.map(work => [keyOf(work.title), work]));
+
+  for (const seed of mcuCatalog) {
+    const key = keyOf(seed.title);
+    const existing = byTitle.get(key);
+    if (existing) {
+      if (!existing.year) existing.year = seed.year;
+      if (!existing.timelineOrder) existing.timelineOrder = seed.timelineOrder;
+      if (!existing.series) existing.series = "MCU";
+      if (!existing.type) existing.type = seed.type;
+      continue;
+    }
+    const added = { ...seed };
+    merged.push(added);
+    byTitle.set(key, added);
+  }
+  return merged;
+}
+
+async function loadMcuCatalog() {
+  try {
+    const response = await fetch("./mcu-works.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("MCU catalog could not be loaded");
+    const catalog = await response.json();
+    if (!Array.isArray(catalog)) throw new Error("Invalid MCU catalog");
+    mcuCatalog = catalog;
+    works = mergeMcuCatalog(works);
+    saveWorks();
+    displayWorks();
+    updateStatistics();
+  } catch (error) {
+    console.error("MCU作品一覧の読み込みに失敗しました:", error);
+  }
+}
 
 let editingId = null;
 
@@ -1229,7 +1275,10 @@ async function checkLoginStatus() {
   }
 }
 
-checkLoginStatus();
+(async () => {
+  await loadMcuCatalog();
+  await checkLoginStatus();
+})();
 
 /* ログイン状態の変化を監視 */
 
@@ -1327,55 +1376,23 @@ async function loadWorksFromCloud() {
       throw error;
     }
 
-    // クラウドに作品がある場合はクラウドを優先
-    if (data.length > 0) {
-      works = data.map(fromDbWork);
+    // クラウドとローカルの既存記録をまとめ、カタログの未登録作品だけを追加
+    const cloudWorks = data.map(fromDbWork);
+    works = mergeMcuCatalog([...cloudWorks, ...works]);
 
-      localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(works)
-      );
-
-      localStorage.setItem(migrationKey, "true");
-
-      updateApp();
-
-      console.log("クラウドから作品を読み込みました。");
-      return;
-    }
-
-    // 初回ログインの場合、既存の作品をクラウドへ移行
-    const alreadyMigrated =
-      localStorage.getItem(migrationKey) === "true";
-
-    if (!alreadyMigrated && works.length > 0) {
+    if (works.length > 0) {
       const uploadData = works.map(toDbWork);
-
       const { error: uploadError } = await supabaseClient
         .from("marvel_works")
-        .upsert(uploadData, {
-          onConflict: "user_id,id"
-        });
-
-      if (uploadError) {
-        throw uploadError;
-      }
-
-      localStorage.setItem(migrationKey, "true");
-
-      console.log("既存の作品をクラウドへ移行しました。");
-
-      updateApp();
-      return;
+        .upsert(uploadData, { onConflict: "user_id,id" });
+      if (uploadError) throw uploadError;
     }
 
-    // クラウドにもローカルにも作品がない場合
-    works = [];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(works));
+    localStorage.setItem(migrationKey, "true");
     updateApp();
 
-    localStorage.setItem(migrationKey, "true");
-
-    console.log("クラウドの作品データは空です。");
+    console.log("既存記録を保持し、MCUカタログを統合しました。");
 
   } catch (error) {
     console.error("クラウドからの読み込みに失敗しました:", error);
