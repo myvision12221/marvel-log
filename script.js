@@ -559,104 +559,7 @@ function displayWorks() {
       : "未視聴";
 
 
-    /* ボタン */
-
-    const buttons = document.createElement("div");
-
-    buttons.className = "work-buttons";
-
-
-    /* 視聴状況変更 */
-
-    const watchedButton = makeButton(
-      work.watched
-        ? "未視聴に戻す"
-        : "視聴済みにする",
-
-      "watched-button",
-
-      () => {
-        work.watched = !work.watched;
-        updateApp();
-      }
-    );
-
-
-    /* お気に入り */
-
-    const favoriteButton = makeButton(
-      work.favorite
-        ? "★ お気に入り解除"
-        : "☆ お気に入り",
-
-      "favorite-button",
-
-      () => {
-        work.favorite = !work.favorite;
-        updateApp();
-      }
-    );
-
-
-    /* 詳細 */
-
-    const detailButton = makeButton(
-      "詳しく見る ↗",
-      "detail-button",
-      () => openDetail(work.id)
-    );
-
-
-    /* 編集 */
-
-    const editButton = makeButton(
-      "編集",
-      "edit-button",
-      () => startEditing(work)
-    );
-
-
-    /* 削除 */
-
-    const deleteButton = makeButton(
-  "削除",
-  "delete-button",
-
-  async () => {
-    if (
-      !confirm(
-        `「${work.title}」を削除してもよいですか？`
-      )
-    ) {
-      return;
-    }
-
-    try {
-      await deleteWorkFromCloud(work.id);
-
-      works = works.filter(
-        item => item.id !== work.id
-      );
-
-      updateApp();
-
-      alert("作品を削除しました！");
-    } catch (error) {
-      alert(
-        "クラウドから削除できませんでした。作品はそのまま残しています。"
-      );
-    }
-  }
-);
-
-
-    buttons.append(
-      watchedButton,
-      favoriteButton,
-      detailButton,
-      editButton,
-      deleteButton
-    );
+    /* カード操作は作品詳細画面に集約。カード上にはボタンを表示しない。 */
 
 
     /* カードに追加 */
@@ -667,8 +570,7 @@ function displayWorks() {
       info,
       series,
       orderInfo,
-      status,
-      buttons
+      status
     );
 
     workList.appendChild(card);
@@ -981,6 +883,65 @@ function openDetail(workId) {
 
     detailInfo.append(h, p);
   }
+
+
+  /* DETAIL ACTIONS — card actions live here instead of on poster cards */
+  const detailActions = document.createElement("div");
+  detailActions.className = "detail-actions";
+
+  const detailActionsTitle = document.createElement("h3");
+  detailActionsTitle.textContent = "MY COLLECTION";
+  detailActions.appendChild(detailActionsTitle);
+
+  const detailWatchedButton = makeButton(
+    work.watched ? "✓ 視聴済み · 未視聴に戻す" : "視聴済みにする",
+    "detail-action-button watched-button",
+    () => {
+      work.watched = !work.watched;
+      updateApp();
+      openDetail(work.id);
+    }
+  );
+
+  const detailFavoriteButton = makeButton(
+    work.favorite ? "★ お気に入り解除" : "☆ お気に入りに追加",
+    "detail-action-button favorite-button",
+    () => {
+      work.favorite = !work.favorite;
+      updateApp();
+      openDetail(work.id);
+    }
+  );
+
+  const detailEditButton = makeButton(
+    "作品情報を編集",
+    "detail-action-button edit-button",
+    () => {
+      closeDetail();
+      startEditing(work);
+      document.querySelector(".add-work-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  );
+
+  const detailDeleteButton = makeButton(
+    "この作品を削除",
+    "detail-action-button delete-button",
+    async () => {
+      if (!confirm(`「${work.title}」を削除してもよいですか？`)) return;
+      try {
+        await deleteWorkFromCloud(work.id);
+        works = works.filter(item => item.id !== work.id);
+        closeDetail();
+        updateApp();
+        alert("作品を削除しました！");
+      } catch (error) {
+        alert("クラウドから削除できませんでした。作品はそのまま残しています。");
+      }
+    }
+  );
+
+  detailActions.append(detailWatchedButton, detailFavoriteButton, detailEditButton, detailDeleteButton);
+  detailInfo.appendChild(detailActions);
 
 
   /* モーダル表示 */
