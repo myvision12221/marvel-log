@@ -92,7 +92,7 @@ main{width:var(--page);max-width:1440px;margin:0 auto;padding:46px 0 80px}
 .filter-controls input::placeholder,.form-field input::placeholder,.form-field textarea::placeholder,#auth-form input::placeholder{color:#707580}
 .filter-controls input:focus,.filter-controls select:focus,.form-field input:focus,.form-field select:focus,.form-field textarea:focus,#auth-form input:focus{border-color:rgba(230,36,41,.8);box-shadow:0 0 0 3px rgba(230,36,41,.11);background:#101219}
 .filter-controls select,.form-field select{cursor:pointer}
-.work-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 15px;align-items:start;overflow:visible}
+.work-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 15px;align-items:start;overflow:visible}
 .work-card{position:relative;min-width:0;overflow:visible;padding:0 0 12px;background:#14161d;border:1px solid rgba(255,255,255,.08);border-radius:7px;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.22);transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s,background .28s;animation:card-in .45s both;animation-delay:calc(var(--card-index,0)*22ms)}
 @keyframes card-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .work-card:hover,.work-card:focus-within{z-index:8;transform:scale(1.045) translateY(-5px);background:#1c1f28;border-color:rgba(230,36,41,.58);box-shadow:0 20px 44px rgba(0,0,0,.58),0 0 0 1px rgba(230,36,41,.13)}
