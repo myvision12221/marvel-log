@@ -4388,3 +4388,74 @@ body {
     max-width: 100%;
   }
 }
+
+/* =========================================
+   FIX: RESTORE HOVER MOTION + SINGLE COLLECTION RULE
+========================================= */
+.work-card,
+.work-card:hover,
+.work-card:focus-within {
+  grid-column: auto;
+  transform-origin: center center;
+  transition:
+    transform .38s cubic-bezier(.2,.8,.2,1),
+    box-shadow .38s ease,
+    border-color .28s ease;
+}
+
+.work-card:hover,
+.work-card:focus-within {
+  z-index: 80;
+  grid-column: auto;
+  transform: translateY(-7px) scaleX(2) !important;
+  border-color: rgba(255,255,255,.24);
+  box-shadow: 0 20px 48px rgba(0,0,0,.78), 0 0 0 1px rgba(255,255,255,.07);
+}
+
+.work-card .poster-placeholder,
+.work-card:hover .poster-placeholder,
+.work-card:focus-within .poster-placeholder {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  margin: 0 0 12px;
+  overflow: hidden;
+  background: #050505;
+}
+
+.work-card .poster-preview-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 0;
+}
+
+/* THE COLLECTION見出しの赤い縦線は1本だけ */
+.works > .section-heading h2 {
+  border-left: 2px solid var(--red) !important;
+  padding-left: 16px;
+  box-shadow: none !important;
+}
+.works > .section-heading h2::before,
+.works > .section-heading h2::after {
+  content: none !important;
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .work-card:hover,
+  .work-card:focus-within {
+    transform: translateY(-3px) scaleX(1.04) !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .work-card:hover,
+  .work-card:focus-within {
+    transform: none !important;
+  }
+}
