@@ -442,6 +442,19 @@ function displayWorks() {
     const card = document.createElement("article");
 
     card.className = "work-card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", work.title + "の詳細を見る");
+    card.addEventListener("click", event => {
+      if (event.target.closest("button, a, input, select, textarea")) return;
+      openDetail(work.id);
+    });
+    card.addEventListener("keydown", event => {
+      if ((event.key === "Enter" || event.key === " ") && event.target === card) {
+        event.preventDefault();
+        openDetail(work.id);
+      }
+    });
 
 
     /* ポスター */
@@ -588,7 +601,7 @@ function displayWorks() {
     /* 詳細 */
 
     const detailButton = makeButton(
-      "詳細",
+      "詳しく見る ↗",
       "detail-button",
       () => openDetail(work.id)
     );
@@ -833,14 +846,44 @@ function openDetail(workId) {
   detailInfo.replaceChildren();
 
 
-  /* タイトル */
+  /* CINEMATIC DETAIL HERO */
 
+  const detailHero = document.createElement("div");
+  detailHero.className = "detail-hero";
+
+  const detailPoster = document.createElement("div");
+  detailPoster.className = "detail-poster";
+
+  const detailImage = document.createElement("img");
+  detailImage.alt = work.title + "のポスター";
+  detailImage.loading = "eager";
+  const posterSource = work.posterUrl || getCachedPoster(work.title);
+  if (posterSource) {
+    detailImage.src = posterSource;
+    detailPoster.appendChild(detailImage);
+  } else {
+    const posterFallback = document.createElement("span");
+    posterFallback.textContent = "MARVEL / " + (work.year || "ARCHIVE");
+    detailPoster.appendChild(posterFallback);
+    findWikipediaPoster(work.title).then(url => {
+      if (url && detailPoster.isConnected) {
+        detailImage.src = url;
+        detailPoster.replaceChildren(detailImage);
+      }
+    });
+  }
+
+  const detailHeadingWrap = document.createElement("div");
+  detailHeadingWrap.className = "detail-heading-wrap";
+  const detailEyebrow = document.createElement("p");
+  detailEyebrow.className = "detail-eyebrow";
+  detailEyebrow.textContent = (work.series || "MARVEL") + " / " + (work.type || "TITLE");
   const heading = document.createElement("h2");
-
   heading.id = "detail-dialog-title";
   heading.textContent = work.title;
-
-  detailInfo.appendChild(heading);
+  detailHeadingWrap.append(detailEyebrow, heading);
+  detailHero.append(detailPoster, detailHeadingWrap);
+  detailInfo.appendChild(detailHero);
 
 
   /* 基本情報 */
@@ -850,6 +893,8 @@ function openDetail(workId) {
     "公開年",
     work.year
   );
+
+  appendDetailLine(detailInfo, "公開日", work.releaseDate ? work.releaseDate.replace(/-/g, "/") : "");
 
   appendDetailLine(
     detailInfo,
